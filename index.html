@@ -42,7 +42,15 @@
   h1 em{font-style:normal;color:var(--gold-dark)}
   .lead{font-size:19px;color:var(--muted);margin:0 0 24px}
   .price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
-  .deal{display:table;margin:0 0 22px;padding:5px 14px;border-radius:999px;background:rgba(224,178,90,.18);color:#f0c869;font-weight:700;font-size:14px}
+  .deal{display:inline-block;margin:0 0 24px;padding:12px 16px 14px;border-radius:16px;background:rgba(224,178,90,.14);
+    border:1px solid rgba(240,200,105,.35);color:#f0c869}
+  .deal-title{font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:8px}
+  .timer{display:flex;gap:8px}
+  .timer div{min-width:62px;text-align:center;background:rgba(0,0,0,.25);border-radius:10px;padding:6px 4px 5px}
+  .timer b{display:block;font-family:Lora,Georgia,serif;font-size:28px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+  .timer span{font-size:12px;color:#d9c9a3}
+  .cd-inline{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+  @media (max-width:380px){.timer div{min-width:54px}.timer b{font-size:24px}}
   .price{font-family:Lora,Georgia,serif;font-size:44px;font-weight:700}
   .weight{color:var(--muted);font-weight:600}
   .old-price{font-family:Lora,Georgia,serif;font-size:28px;font-weight:500;opacity:.7;text-decoration:line-through;text-decoration-thickness:2px}
@@ -213,11 +221,19 @@
       <h1>Вкус детства <em>в одной коробке</em></h1>
       <p class="lead">13 видов советских конфет, которые все помнят: «Птичье молоко», «Мишка косолапый», «Белочка», «Красная шапочка» и другие. Готовый подарок в крафт-коробке с золотой лентой, упаковывать не нужно.</p>
       <div class="price-row">
-        <s class="old-price">699 ₽</s>
-        <span class="price">549 ₽</span>
+        <s class="old-price" id="old-price">699 ₽</s>
+        <span class="price" id="hero-price">549 ₽</span>
         <span class="weight">набор 500 г · 31 конфета</span>
       </div>
-      <div class="deal">Скидка до 3 декабря</div>
+      <div class="deal" id="deal">
+        <div class="deal-title">Скидка до 3 декабря. До конца осталось:</div>
+        <div class="timer" role="timer" aria-live="off">
+          <div><b id="t-d">0</b><span>дней</span></div>
+          <div><b id="t-h">00</b><span>часов</span></div>
+          <div><b id="t-m">00</b><span>минут</span></div>
+          <div><b id="t-s">00</b><span>секунд</span></div>
+        </div>
+      </div>
       <a class="btn" href="#order">Заказать набор</a>
       <div class="stock">Первая партия — всего 10 наборов · оплата при получении</div>
     </div>
@@ -308,7 +324,7 @@
   <div class="cta" id="order">
     <div class="bow" aria-hidden="true">🎀</div>
     <h2>Оформить заказ</h2>
-    <p><s style="opacity:.7">699 ₽</s> 549 ₽ за набор (скидка до 3 декабря) · открытка в подарок · оплата при получении</p>
+    <p id="cta-price"><s style="opacity:.7">699 ₽</s> 549 ₽ за набор · скидка закончится через <span class="cd-inline" id="cd-inline"></span> · открытка в подарок · оплата при получении</p>
 
     <div class="order">
       <div>
@@ -350,14 +366,17 @@
 </footer>
 
 <div class="sticky">
-  <a class="btn" href="#order">Заказать за 549 ₽</a>
+  <a class="btn" href="#order" id="sticky-btn">Заказать за 549 ₽</a>
 </div>
 
 <script>
   // ▼▼▼ НАСТРОЙКИ ▼▼▼
   var TG_USERNAME = "Fedor_Zhurkin"; // ник в Telegram без @
   var MAX_URL = "https://max.ru/u/f9LHodD0cOLPLIL7gkaTP2VHgNMsy9kvUQprVbc7O1bL9GGXm7Wjkypb_TQ"; // профиль в Max
-  var PRICE = 549;                   // цена набора со скидкой до 3 декабря, ₽ (старая цена 699 ₽ зачёркнута в разметке)
+  var SALE_PRICE = 549;              // цена со скидкой, ₽
+  var FULL_PRICE = 699;              // обычная цена, ₽
+  var SALE_END = new Date("2026-12-04T00:00:00+03:00"); // скидка действует до конца 3 декабря по Москве
+  var PRICE = Date.now() < SALE_END.getTime() ? SALE_PRICE : FULL_PRICE;
   var MAX_QTY = 10;                  // сколько наборов в наличии
   // ▲▲▲
 
@@ -420,6 +439,43 @@
   });
 
   update();
+
+  // Таймер скидки. Когда время выходит, страница сама возвращает обычную цену.
+  (function () {
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function dayWord(n) {
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return "день";
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "дня";
+      return "дней";
+    }
+    function endSale() {
+      PRICE = FULL_PRICE;
+      var hide = ["deal", "old-price"];
+      for (var i = 0; i < hide.length; i++) { var el = document.getElementById(hide[i]); if (el) el.style.display = "none"; }
+      document.getElementById("hero-price").textContent = rub(FULL_PRICE);
+      document.getElementById("cta-price").textContent = rub(FULL_PRICE) + " за набор · открытка в подарок · оплата при получении";
+      document.getElementById("sticky-btn").textContent = "Заказать за " + rub(FULL_PRICE);
+      update();
+    }
+    function tick() {
+      var left = Math.floor((SALE_END.getTime() - Date.now()) / 1000);
+      if (left <= 0) { endSale(); return false; }
+      var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600),
+          m = Math.floor(left % 3600 / 60), s = left % 60;
+      document.getElementById("t-d").textContent = d;
+      document.getElementById("t-d").nextElementSibling.textContent = dayWord(d);
+      document.getElementById("t-h").textContent = pad(h);
+      document.getElementById("t-m").textContent = pad(m);
+      document.getElementById("t-s").textContent = pad(s);
+      document.getElementById("cd-inline").textContent =
+        (d > 0 ? d + " " + dayWord(d) + " " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
+      return true;
+    }
+    if (tick()) {
+      var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
+    }
+  })();
 </script>
 
 <canvas id="snow" aria-hidden="true"></canvas>
