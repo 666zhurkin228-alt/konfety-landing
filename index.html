@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Вкус детства — подарочные наборы конфет</title>
-<meta name="description" content="Новогодний бокс 500 г: 13 видов советской классики — Птичье молоко, Мишка косолапый, Белочка, Красная шапочка и другие. 549 ₽ вместо 699 ₽ до 3 декабря.">
+<title>Новогодние подарочные наборы сладостей — импортный бокс и «Вкус детства»</title>
+<meta name="description" content="Два готовых новогодних подарка: импортный бокс для молодёжи (Feastables, Reese's, Fanta, Haribo, Chupa Chups) и «Вкус детства» для родителей — 13 видов советских конфет, 500 г.">
 
 <!-- Превью ссылки в Telegram/VK -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Вкус детства — 13 видов советских конфет в подарочном боксе">
-<meta property="og:description" content="500 г, 549 ₽ вместо 699 ₽ до 3 декабря. Птичье молоко, Мишка косолапый, Белочка, Красная шапочка, Халва и другие.">
-<meta property="og:image" content="https://666zhurkin228-alt.github.io/konfety-landing/box.jpg">
+<meta property="og:title" content="Новогодние подарки: импортный бокс для молодёжи и советские конфеты для родителей">
+<meta property="og:description" content="Feastables, Reese's, Fanta, Haribo и Toxic Waste в одной коробке — или «Птичье молоко», «Мишка» и «Белочка» в крафт-коробке с лентой. Оплата при получении.">
+<meta property="og:image" content="https://666zhurkin228-alt.github.io/konfety-landing/og.jpg">
 <meta property="og:url" content="https://666zhurkin228-alt.github.io/konfety-landing/">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -204,6 +204,83 @@
   footer .drift{position:static;height:44px}
 
   .sticky{background:rgba(14,31,58,.92);border-top-color:rgba(255,255,255,.12)}
+
+  /* Два товара в шапке */
+  .hero-head{max-width:760px}
+  .products{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+  .pcard{display:flex;flex-direction:column;background:rgba(255,255,255,.06);border:1px solid rgba(232,185,74,.4);
+    border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+  .pcard > a{display:block;overflow:hidden}
+  .pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+  .pcard > a:hover img{transform:scale(1.03)}
+  .pbody{display:flex;flex-direction:column;gap:10px;padding:20px 22px 24px;flex:1}
+  .ptag{align-self:flex-start;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;background:#fbe3dc;color:var(--red)}
+  .ptag.young{background:#dcebff;color:#1d4f9a}
+  .pcard h3{margin:0;font-family:Lora,Georgia,serif;font-size:28px;color:#fff}
+  .pcard p{margin:0;color:#c9d4e4;font-size:16px}
+  .pcard .price-row{margin:4px 0 0}
+  .pcard .price{font-size:38px;color:#fff}
+  .pcard .deal{margin:0}
+  .pcard .btn{margin-top:auto;justify-content:center}
+  .perks{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:8px;color:#c9d4e4;font-size:15.5px}
+  .price-ask{font-family:Lora,Georgia,serif;font-size:26px;font-weight:700;color:#fff}
+  .save{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(224,178,90,.14);
+    border:1px solid rgba(240,204,106,.45);color:#f6e7c4;font-size:15px}
+  .save b{color:#fff;font-size:17px}
+  .save s{opacity:.75}
+  .save-badge{display:inline-block;background:#c8372d;color:#fff;font-weight:800;font-size:14px;padding:5px 10px;border-radius:999px;
+    transform:rotate(-3deg);align-self:center}
+  .compare{margin:18px 0 0;border-radius:16px;overflow:hidden;border:1px solid rgba(240,204,106,.45)}
+  .compare div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:16px}
+  .compare div+div{border-top:1px solid rgba(255,255,255,.12)}
+  .compare .them{color:var(--on-night-muted)}
+  .compare .us{background:rgba(224,178,90,.16);font-weight:700;color:#fff}
+  .compare .win{background:#c8372d;color:#fff;font-weight:800}
+  .tagopt{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:12px;
+    background:rgba(0,0,0,.18);border:2px dashed rgba(240,204,106,.6);cursor:pointer;font-weight:600}
+  .tagopt:has(input:checked){border-style:solid;border-color:#f0cc6a;background:rgba(0,0,0,.28)}
+  .tagopt input{accent-color:#f0cc6a;width:18px;height:18px;margin:2px 0 0;flex:none}
+  .tagopt small{display:block;font-weight:400;opacity:.85;margin-top:2px}
+  .order .tagopt{margin:0 0 18px}
+  .tagfields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-8px 0 18px}
+  .tagfields[hidden]{display:none}
+  .order .tagfields input{padding:11px 14px;font-size:15px}
+
+  /* Разделы товаров */
+  .sec-lead{max-width:760px;margin:-6px 0 26px;color:var(--on-night-muted);font-size:18px}
+  .prod-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn-ghost{background:transparent;border:2px solid var(--gold-l);color:#f6e7c4;box-shadow:none}
+  .btn-ghost:hover{background:rgba(232,185,74,.15)}
+
+  /* Галерея-листалка */
+  .gallery{position:relative;max-width:520px;width:100%;justify-self:center}
+  .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;
+    box-shadow:0 14px 34px rgba(0,0,0,.4);scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  .g-track::-webkit-scrollbar{display:none}
+  .g-track img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:center}
+  .g-btn{position:absolute;top:calc(50% - 14px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.92);color:var(--ink);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);
+    display:grid;place-items:center;padding:0 0 4px}
+  .g-btn:hover{background:#fff}
+  .g-btn[disabled]{opacity:0;pointer-events:none}
+  .g-prev{left:12px}.g-next{right:12px}
+  .g-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .g-dots button{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .2s}
+  .g-dots button.on{width:26px;background:var(--gold-l)}
+
+  /* Выбор набора в форме */
+  .pick{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .pick label{display:flex;align-items:center;gap:10px;margin:0;background:rgba(0,0,0,.18);border:2px solid transparent;
+    border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600}
+  .pick label:has(input:checked){border-color:#f0cc6a;background:rgba(0,0,0,.28)}
+  .pick input{accent-color:#f0cc6a;width:18px;height:18px;margin:0}
+  .pick small{margin-left:auto;font-weight:400;opacity:.9;white-space:nowrap}
+
+  @media (max-width:820px){
+    .products{grid-template-columns:1fr}
+    .g-btn{width:40px;height:40px;font-size:24px}
+  }
   @media (max-width:820px){
     body{padding-bottom:0}
     footer .ground{padding-bottom:110px}
@@ -229,31 +306,62 @@
 
 <header class="hero">
   <div class="garland" id="garland" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Новогодний подарок</span>
-      <h1>Вкус детства <em>в одной коробке</em></h1>
-      <p class="lead">13 видов советских конфет, которые все помнят: «Птичье молоко», «Мишка косолапый», «Белочка», «Красная шапочка» и другие. Готовый подарок в крафт-коробке с золотой лентой, упаковывать не нужно.</p>
-      <div class="price-row">
-        <s class="old-price" id="old-price">699 ₽</s>
-        <span class="price" id="hero-price">549 ₽</span>
-        <span class="weight">набор 500 г · 31 конфета</span>
-      </div>
-      <div class="deal" id="deal">
-        <div class="deal-title">Скидка до 3 декабря. До конца осталось:</div>
-        <div class="timer" role="timer" aria-live="off">
-          <div><b id="t-d">0</b><span>дней</span></div>
-          <div><b id="t-h">00</b><span>часов</span></div>
-          <div><b id="t-m">00</b><span>минут</span></div>
-          <div><b id="t-s">00</b><span>секунд</span></div>
+  <div class="wrap">
+    <div class="hero-head">
+      <span class="eyebrow">Новогодние подарки</span>
+      <h1>Сладкий подарок <em>для всей семьи</em></h1>
+      <p class="lead">Два готовых набора: трендовые импортные сладости для молодёжи и советская классика для родителей. Упаковывать не нужно, оплата при получении.</p>
+    </div>
+
+    <div class="products">
+      <div class="pcard">
+        <a href="#import"><img src="img/hero-import.jpg" alt="Импортный бокс со снеговиком: внутри Feastables, Reese's, Fanta" width="1200" height="900"></a>
+        <div class="pbody">
+          <span class="ptag young">Для молодёжи</span>
+          <h3>Импортный бокс</h3>
+          <p>7 трендовых сладостей из-за границы: Feastables от MrBeast, Reese's, Fanta, Haribo, Chupa Chups, Toxic Waste, Nutella.</p>
+          <div class="price-row">
+            <span class="price" id="import-hero-price">1 933 ₽</span>
+            <span class="save-badge">экономия 500+ ₽</span>
+          </div>
+          <div class="save">
+            <span>На Озоне по отдельности — <s>от 2 500 ₽</s></span>
+            <b>У нас всё в одной коробке дешевле больше чем на 500 ₽</b>
+          </div>
+          <ul class="perks">
+            <li>🎁 Коробка со снеговиком</li>
+            <li>🏷️ Бирка с надписью «от кого — кому» — +100 ₽</li>
+            <li>📦 Внутри прочная почтовая коробка — ничего не помнётся</li>
+            <li>🥜 Есть орехи: миндаль и арахис</li>
+          </ul>
+          <a class="btn" href="#import">Смотреть бокс</a>
         </div>
       </div>
-      <a class="btn" href="#order">Заказать набор</a>
-      <div class="stock">Первая партия — всего 10 наборов · оплата при получении</div>
+
+      <div class="pcard">
+        <a href="#parents"><img src="img/hero-parents.jpg" alt="Две крафт-коробки с советскими конфетами, перевязанные лентой" width="1200" height="900"></a>
+        <div class="pbody">
+          <span class="ptag">Для родителей</span>
+          <h3>«Вкус детства»</h3>
+          <p>13 видов советских конфет, 31 штука, 500 г: «Птичье молоко», «Мишка косолапый», «Белочка» и другие.</p>
+          <div class="price-row">
+            <s class="old-price" id="old-price">699 ₽</s>
+            <span class="price" id="hero-price">549 ₽</span>
+          </div>
+          <div class="deal" id="deal">
+            <div class="deal-title">Скидка до 3 декабря. До конца осталось:</div>
+            <div class="timer" role="timer" aria-live="off">
+              <div><b id="t-d">0</b><span>дней</span></div>
+              <div><b id="t-h">00</b><span>часов</span></div>
+              <div><b id="t-m">00</b><span>минут</span></div>
+              <div><b id="t-s">00</b><span>секунд</span></div>
+            </div>
+          </div>
+          <a class="btn" href="#parents">Смотреть набор</a>
+        </div>
+      </div>
     </div>
-    <div class="hero-photo">
-      <img src="box.jpg" alt="Крафт-коробка с окошком, внутри конфеты, перевязана золотой лентой" width="1216" height="1280">
-    </div>
+    <div class="stock">Первая партия ограничена · оплата при получении · самовывоз</div>
   </div>
   <div class="drift" aria-hidden="true">
     <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40 V22 C80 6 160 30 260 18 S430 2 540 16 S720 32 830 14 S1020 4 1100 20 S1180 26 1200 18 V40 Z" fill="rgba(244,248,255,.18)"/><path d="M0 40 V30 C120 18 210 36 330 26 S520 14 640 28 S860 38 960 26 S1140 20 1200 30 V40 Z" fill="rgba(244,248,255,.35)"/></svg>
@@ -262,19 +370,71 @@
 
 <div class="wrap">
   <div class="features">
-    <div class="feat"><b>13</b><span>видов конфет в каждом наборе</span></div>
-    <div class="feat"><b>500 г</b><span>не меньше, взвешено честно</span></div>
-    <div class="feat"><b>🎁</b><span>открытка в подарок к каждому набору</span></div>
+    <div class="feat"><b>2</b><span>готовых набора: для молодёжи и для родителей</span></div>
+    <div class="feat"><b>🎁</b><span>уже упаковано, к боксу — бирка «от кого — кому» за 100 ₽</span></div>
     <div class="feat"><b>₽</b><span>оплата при получении, без предоплаты</span></div>
+    <div class="feat"><b>📍</b><span>самовывоз в удобное время</span></div>
   </div>
 </div>
 
-<section class="block">
+<section class="block" id="import">
   <div class="wrap">
-    <h2>Что внутри</h2>
+    <h2>Импортный бокс — подарок для молодёжи</h2>
+    <p class="sec-lead">Подростку, студенту, другу или брату. Сладости, которые обычно видят только в YouTube и TikTok, собраны в одной коробке со снеговиком.</p>
     <div class="comp-grid">
-      <div class="comp-photo">
-        <img src="sostav.jpg" alt="Содержимое одного набора, разложенное на столе" width="1280" height="1007" loading="lazy">
+      <div class="gallery" aria-label="Фото импортного бокса">
+        <div class="g-track">
+          <img src="img/import-1-oblozhka.jpg" alt="Импортный бокс со снеговиком — подарок для молодёжи" width="900" height="1200" loading="lazy">
+          <img src="img/import-2-sostav.jpg" alt="Состав: Fanta, Haribo, Chupa Chups, Reese's, Feastables, Nutella, Toxic Waste" width="900" height="1200" loading="lazy">
+          <img src="img/import-3-vnutri.jpg" alt="Открытый бокс: внутри Fanta, Feastables, Nutella, Reese's" width="900" height="1200" loading="lazy">
+          <img src="img/import-4-birka.jpg" alt="Коробка с биркой для подписи" width="900" height="1200" loading="lazy">
+          <img src="img/import-5-upakovka.jpg" alt="Бокс в прочной почтовой коробке" width="900" height="1200" loading="lazy">
+        </div>
+        <button type="button" class="g-btn g-prev" aria-label="Предыдущее фото">‹</button>
+        <button type="button" class="g-btn g-next" aria-label="Следующее фото">›</button>
+        <div class="g-dots"></div>
+      </div>
+      <div>
+        <ul class="list">
+          <li><span>Шоколад Feastables от MrBeast</span><span class="n">с миндалём</span></li>
+          <li><span>Reese's</span><span class="n">арахисовая паста</span></li>
+          <li><span>Fanta со Scream</span><span class="n">банка</span></li>
+          <li><span>Haribo «Гарри Поттер»</span><span class="n">мармелад</span></li>
+          <li><span>Chupa Chups «Очень странные дела»</span><span class="n">5 вкусов</span></li>
+          <li><span>Toxic Waste</span><span class="n">очень кислый</span></li>
+          <li><span>Nutella</span><span class="n">мини-баночка</span></li>
+          <li class="tot"><span>Итого</span><span class="n">7 сладостей</span></li>
+        </ul>
+        <div class="compare" aria-label="Сравнение цены">
+          <div class="them"><span>Собрать то же самое на Озоне по отдельности</span><span>от 2 500 ₽</span></div>
+          <div class="us"><span>Импортный бокс, уже собран и упакован</span><span>1 933 ₽</span></div>
+          <div class="win"><span>Ваша экономия</span><span>больше 500 ₽</span></div>
+        </div>
+        <label class="tagopt"><input type="checkbox" class="tag-check"> <span>Добавить бирку с надписью «от кого — кому» — +100 ₽<small>Подпишем от руки, имена укажете при заказе</small></span></label>
+        <p class="note">Коробка со снеговиком, внутри прочная почтовая коробка. Состав может немного отличаться. Есть орехи: миндаль в Feastables, арахис в Reese's.</p>
+        <div class="prod-cta">
+          <a class="btn" href="#order" data-product="import">Заказать бокс за 1 933 ₽</a>
+          <a class="btn btn-ghost" id="import-tg" href="#" target="_blank" rel="noopener">Спросить в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="parents">
+  <div class="wrap">
+    <h2>«Вкус детства» — подарок родителям</h2>
+    <p class="sec-lead">Маме, папе и бабушке. Те самые конфеты, которые они помнят с детства: повод вспомнить и поговорить за чаем.</p>
+    <div class="comp-grid">
+      <div class="gallery" aria-label="Фото набора «Вкус детства»">
+        <div class="g-track">
+          <img src="img/parents-1-oblozhka.jpg" alt="Две крафт-коробки с советскими конфетами, с розовой и золотой лентой" width="900" height="1200" loading="lazy">
+          <img src="img/parents-2-sostav.jpg" alt="Состав набора: 31 конфета, 13 видов, разложены на столе" width="900" height="1200" loading="lazy">
+          <img src="img/parents-3-podarok.jpg" alt="Крафт-коробка с золотой лентой — подарок маме, папе и бабушке" width="900" height="1200" loading="lazy">
+        </div>
+        <button type="button" class="g-btn g-prev" aria-label="Предыдущее фото">‹</button>
+        <button type="button" class="g-btn g-next" aria-label="Следующее фото">›</button>
+        <div class="g-dots"></div>
       </div>
       <div>
         <ul class="list">
@@ -293,7 +453,10 @@
           <li><span>Бабаевские</span><span class="n">1 шт.</span></li>
           <li class="tot"><span>Итого</span><span class="n">31 конфета · от 500 г</span></li>
         </ul>
-        <p class="note">Конфеты фабричные, в оригинальных обёртках. Состав может немного отличаться по фото. Внимание: в наборе есть конфеты с орехами.</p>
+        <p class="note">Конфеты фабричные, в оригинальных обёртках. Крафт-коробка с окошком, лента и открытка в подарок. Состав может немного отличаться. Есть конфеты с орехами.</p>
+        <div class="prod-cta">
+          <a class="btn" href="#order" data-product="soviet" id="parents-btn">Заказать за 549 ₽</a>
+        </div>
       </div>
     </div>
   </div>
@@ -303,9 +466,9 @@
   <div class="wrap">
     <h2>Кому подарить</h2>
     <div class="whom">
-      <div><h3>Коллегам</h3><p>Недорогой подарок, который точно съедят. Нужно несколько наборов для отдела? Напишите, соберу к нужной дате.</p></div>
-      <div><h3>Учителям и воспитателям</h3><p>Красиво, приятно и без лишнего пафоса. Подходит, чтобы скинуться всем классом.</p></div>
-      <div><h3>Родителям и бабушкам</h3><p>Те самые конфеты из детства: повод вспомнить и поговорить за чаем.</p></div>
+      <div><h3>Подростку и студенту</h3><p>Импортный бокс: Feastables, Reese's, Toxic Waste — то, что хочется попробовать самому и показать друзьям.</p></div>
+      <div><h3>Маме, папе и бабушке</h3><p>«Вкус детства»: «Птичье молоко», «Мишка», «Белочка». Повод вспомнить и поговорить за чаем.</p></div>
+      <div><h3>Коллегам и учителям</h3><p>Подойдёт любой набор. Нужно несколько для отдела или класса? Напишите, соберу к нужной дате.</p></div>
     </div>
   </div>
 </section>
@@ -314,9 +477,9 @@
   <div class="wrap">
     <h2>Как заказать</h2>
     <ol class="steps">
-      <li><b>Выберите количество</b><br><span style="color:var(--muted)">и нажмите кнопку: сообщение с заказом уже будет готово</span></li>
+      <li><b>Выберите набор и количество</b><br><span style="color:var(--muted)">и нажмите кнопку: сообщение с заказом уже будет готово</span></li>
       <li><b>Отправьте его в Telegram</b><br><span style="color:var(--muted)">договоримся о месте и времени самовывоза</span></li>
-      <li><b>Забираете и платите</b><br><span style="color:var(--muted)">набор уже упакован, с лентой и открыткой</span></li>
+      <li><b>Забираете и платите</b><br><span style="color:var(--muted)">набор уже упакован и готов к дарению</span></li>
     </ol>
   </div>
 </section>
@@ -327,9 +490,9 @@
     <div class="faq">
       <div><h3>Как оплатить?</h3><p>При получении, без предоплаты. Сначала видите набор, потом платите.</p></div>
       <div><h3>Как забрать?</h3><p>Самовывоз. Место и удобное время согласуем в Telegram.</p></div>
-      <div><h3>Что за открытка?</h3><p>Идёт в подарок к каждому набору. Открытка чистая, подписать её можно самому.</p></div>
+      <div><h3>Что за открытка и бирка?</h3><p>К «Вкусу детства» идёт чистая открытка, подписать можно самому. К импортному боксу за 100 ₽ сделаем бирку с надписью «от кого — кому»: отметьте галочку и впишите имена в форме заказа.</p></div>
       <div><h3>Как связаться?</h3><p>Напишите в Telegram или Max, либо позвоните по номеру <a href="tel:+79958816094" style="font-weight:600;white-space:nowrap">+7 995 881-60-94</a>.</p></div>
-      <div><h3>Есть орехи?</h3><p>Да, в «Белочке», «Грильяже», «Батончике» и «Дарах Сибири» есть орехи. Учтите это, если у получателя аллергия.</p></div>
+      <div><h3>Есть орехи?</h3><p>Да. Во «Вкусе детства» — в «Белочке», «Грильяже», «Батончике» и «Дарах Сибири». В импортном боксе — в Feastables (миндаль) и Reese's (арахис). Учтите это, если у получателя аллергия.</p></div>
     </div>
   </div>
 </section>
@@ -338,10 +501,20 @@
   <div class="cta" id="order">
     <div class="bow" aria-hidden="true">🎀</div>
     <h2>Оформить заказ</h2>
-    <p id="cta-price"><s style="opacity:.7">699 ₽</s> 549 ₽ за набор · скидка закончится через <span class="cd-inline" id="cd-inline"></span> · открытка в подарок · оплата при получении</p>
+    <p id="cta-price">«Вкус детства»: <s style="opacity:.7">699 ₽</s> 549 ₽ · скидка закончится через <span class="cd-inline" id="cd-inline"></span> · оплата при получении</p>
 
     <div class="order">
       <div>
+        <label>Какой набор?</label>
+        <div class="pick">
+          <label><input type="radio" name="product" value="import"> Импортный бокс <small id="pick-import-price">1 933 ₽</small></label>
+          <label><input type="radio" name="product" value="soviet" checked> «Вкус детства» <small id="pick-soviet-price">549 ₽</small></label>
+        </div>
+        <label class="tagopt" id="tag-opt" style="display:none"><input type="checkbox" class="tag-check"> <span>Бирка «от кого — кому» — +100 ₽ за набор<small>Подпишем от руки</small></span></label>
+        <div class="tagfields" id="tag-fields" hidden>
+          <input type="text" id="tag-from" placeholder="От кого" maxlength="40" aria-label="От кого">
+          <input type="text" id="tag-to" placeholder="Кому" maxlength="40" aria-label="Кому">
+        </div>
         <label>Сколько наборов?</label>
         <div class="qty">
           <button type="button" id="minus" aria-label="Меньше">−</button>
@@ -376,11 +549,11 @@
   <div class="drift" aria-hidden="true">
     <svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 44 V26 C90 8 180 30 300 16 S500 0 620 18 S820 36 940 16 S1120 6 1200 22 V44 Z" fill="#f4f8ff"/></svg>
   </div>
-  <div class="ground">С наступающим Новым годом! 🎄<small>Вкус детства · подарочные наборы конфет</small></div>
+  <div class="ground">С наступающим Новым годом! 🎄<small>Подарочные наборы сладостей: импортный бокс и «Вкус детства»</small></div>
 </footer>
 
 <div class="sticky">
-  <a class="btn" href="#order" id="sticky-btn">Заказать за 549 ₽</a>
+  <a class="btn" href="#order" id="sticky-btn">Выбрать подарок</a>
 </div>
 
 <script>
@@ -392,9 +565,16 @@
   var SALE_END = new Date("2026-12-04T00:00:00+03:00"); // скидка действует до конца 3 декабря по Москве
   var PRICE = Date.now() < SALE_END.getTime() ? SALE_PRICE : FULL_PRICE;
   var MAX_QTY = 10;                  // сколько наборов в наличии
+  var IMPORT_PRICE = 1933;           // цена импортного бокса, ₽
+  var TAG_PRICE = 100;               // бирка «от кого — кому» к импортному боксу, ₽ за набор
   // ▲▲▲
 
   var qty = 1;
+  var product = "soviet";
+  var withTag = false;
+  var tagChecks = document.querySelectorAll(".tag-check");
+  var tagFromEl = document.getElementById("tag-from");
+  var tagToEl = document.getElementById("tag-to");
   var qtyEl = document.getElementById("qty");
   var totalEl = document.getElementById("total");
   var previewEl = document.getElementById("preview");
@@ -409,19 +589,38 @@
     return "наборов";
   }
 
+  function currentPrice() {
+    if (product !== "import") return PRICE;
+    return IMPORT_PRICE ? IMPORT_PRICE + (withTag ? TAG_PRICE : 0) : null;
+  }
+
   function buildMessage() {
-    var lines = [
-      "Здравствуйте! Хочу заказать «Вкус детства» (500 г):",
-      qty + " " + plural(qty) + " × " + rub(PRICE) + " = " + rub(qty * PRICE),
-      "Самовывоз, оплата при получении.",
-      "Когда и где можно забрать?"
-    ];
+    var p = currentPrice();
+    var name = product === "import" ? "импортный бокс" + (withTag ? " с биркой «от кого — кому»" : "") : "«Вкус детства» (500 г)";
+    var lines = ["Здравствуйте! Хочу заказать " + name + ":"];
+    if (p) lines.push(qty + " " + plural(qty) + " × " + rub(p) + " = " + rub(qty * p));
+    else lines.push(qty + " " + plural(qty) + ". Подскажите, пожалуйста, цену.");
+    if (product === "import" && withTag) {
+      var f = tagFromEl.value.trim(), t = tagToEl.value.trim();
+      lines.push("Бирка: от кого — " + (f || "…") + ", кому — " + (t || "…"));
+    }
+    lines.push("Самовывоз, оплата при получении.", "Когда и где можно забрать?");
     return lines.join("\n");
   }
 
   function update() {
     qtyEl.textContent = qty;
-    totalEl.textContent = rub(qty * PRICE);
+    var p = currentPrice();
+    totalEl.textContent = p ? rub(qty * p) : "цену подскажу в чате";
+    document.getElementById("pick-soviet-price").textContent = rub(PRICE);
+    if (IMPORT_PRICE) {
+      document.getElementById("pick-import-price").textContent = rub(IMPORT_PRICE) + (withTag ? " + бирка " + rub(TAG_PRICE) : "");
+      document.getElementById("import-hero-price").textContent = rub(IMPORT_PRICE);
+    }
+    var isImp = product === "import";
+    document.getElementById("tag-opt").style.display = isImp ? "" : "none";
+    document.getElementById("tag-fields").hidden = !(isImp && withTag);
+    for (var k = 0; k < tagChecks.length; k++) tagChecks[k].checked = withTag;
     var msg = buildMessage();
     previewEl.textContent = msg;
     sendEl.href = "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(msg);
@@ -452,7 +651,31 @@
     } catch (e) {}
   });
 
+  // Выбор набора: радиокнопки в форме и кнопки «Заказать» в разделах
+  function setProduct(v) {
+    product = v;
+    var r = document.querySelector('input[name="product"][value="' + v + '"]');
+    if (r) r.checked = true;
+    update();
+  }
+  var radios = document.querySelectorAll('input[name="product"]');
+  for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", function () { setProduct(this.value); });
+  var orderBtns = document.querySelectorAll("[data-product]");
+  for (var j = 0; j < orderBtns.length; j++) orderBtns[j].addEventListener("click", function () { setProduct(this.getAttribute("data-product")); });
+  // Бирка «от кого — кому»: галочка в разделе бокса и в форме связаны
+  for (var k = 0; k < tagChecks.length; k++) tagChecks[k].addEventListener("change", function () {
+    withTag = this.checked;
+    if (withTag) product = "import", document.querySelector('input[name="product"][value="import"]').checked = true;
+    update();
+  });
+  tagFromEl.addEventListener("input", update);
+  tagToEl.addEventListener("input", update);
+
   update();
+
+  // Импортный бокс: готовое сообщение с вопросом о цене
+  var importMsg = "Здравствуйте! Интересует импортный бокс за 1 933 ₽ (Feastables, Reese's, Fanta, Haribo и др.). Когда можно забрать?";
+  document.getElementById("import-tg").href = "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(importMsg);
 
   // Таймер скидки. Когда время выходит, страница сама возвращает обычную цену.
   (function () {
@@ -468,8 +691,8 @@
       var hide = ["deal", "old-price"];
       for (var i = 0; i < hide.length; i++) { var el = document.getElementById(hide[i]); if (el) el.style.display = "none"; }
       document.getElementById("hero-price").textContent = rub(FULL_PRICE);
-      document.getElementById("cta-price").textContent = rub(FULL_PRICE) + " за набор · открытка в подарок · оплата при получении";
-      document.getElementById("sticky-btn").textContent = "Заказать за " + rub(FULL_PRICE);
+      document.getElementById("cta-price").textContent = "«Вкус детства»: " + rub(FULL_PRICE) + " · оплата при получении";
+      document.getElementById("parents-btn").textContent = "Заказать за " + rub(FULL_PRICE);
       update();
     }
     function tick() {
@@ -513,6 +736,33 @@
     }
     build();
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 150); });
+  })();
+
+  // Галереи: свайп, стрелки, точки
+  (function () {
+    var gs = document.querySelectorAll(".gallery");
+    for (var k = 0; k < gs.length; k++) (function (g) {
+      var track = g.querySelector(".g-track"), n = track.children.length;
+      var prev = g.querySelector(".g-prev"), next = g.querySelector(".g-next"), dotsEl = g.querySelector(".g-dots");
+      var dots = [];
+      for (var i = 0; i < n; i++) (function (i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.setAttribute("aria-label", "Фото " + (i + 1) + " из " + n);
+        b.onclick = function () { go(i); };
+        dotsEl.appendChild(b); dots.push(b);
+      })(i);
+      function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+      function go(i) { track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth }); }
+      function paint() {
+        var c = idx();
+        for (var i = 0; i < n; i++) dots[i].className = i === c ? "on" : "";
+        prev.disabled = c === 0; next.disabled = c === n - 1;
+      }
+      prev.onclick = function () { go(idx() - 1); };
+      next.onclick = function () { go(idx() + 1); };
+      var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(paint, 60); });
+      paint();
+    })(gs[k]);
   })();
 
   // Снег
