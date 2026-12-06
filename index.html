@@ -298,13 +298,11 @@
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114789849', 'ym');
 
     ym(114789849, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-    ym(114883241, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114789849" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<noscript><div><img src="https://mc.yandex.ru/watch/114883241" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 <header class="hero">
   <div class="garland" id="garland" aria-hidden="true"></div>
@@ -685,7 +683,7 @@
     function goal(name, once) {
       if (once && done[name]) return;
       done[name] = true;
-      try { ym(114883241, "reachGoal", name); ym(114789849, "reachGoal", name); } catch (e) {}
+      try { ym(114789849, "reachGoal", name); } catch (e) {}
     }
     function on(sel, ev, fn) {
       var els = document.querySelectorAll(sel);
