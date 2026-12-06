@@ -679,6 +679,35 @@
   var importMsg = "Здравствуйте! Интересует импортный бокс за 1 933 ₽ (Feastables, Reese's, Fanta, Haribo и др.). Когда можно забрать?";
   document.getElementById("import-tg").href = "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(importMsg);
 
+  // Цели Яндекс Метрики
+  (function () {
+    var done = {};
+    function goal(name, once) {
+      if (once && done[name]) return;
+      done[name] = true;
+      try { ym(114883241, "reachGoal", name); ym(114789849, "reachGoal", name); } catch (e) {}
+    }
+    function on(sel, ev, fn) {
+      var els = document.querySelectorAll(sel);
+      for (var i = 0; i < els.length; i++) els[i].addEventListener(ev, fn);
+    }
+    on("#send", "click", function () { goal("order_tg"); });
+    on("#sendmax", "click", function () { goal("order_max"); });
+    on("#import-tg", "click", function () { goal("ask_tg"); });
+    on('a[href^="tel:"]', "click", function () { goal("call"); });
+    on("[data-product]", "click", function () { goal("choose_" + this.getAttribute("data-product")); });
+    on('input[name="product"]', "change", function () { goal("choose_" + this.value); });
+    on(".tag-check", "change", function () { if (this.checked) goal("tag_on", true); });
+    on(".g-track", "scroll", function () { goal("gallery", true); });
+    if ("IntersectionObserver" in window) {
+      var map = { "import": "view_import", "parents": "view_parents", "order": "view_order" };
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { goal(map[e.target.id], true); io.unobserve(e.target); } });
+      }, { threshold: 0.35 });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    }
+  })();
+
   // Таймер скидки. Когда время выходит, страница сама возвращает обычную цену.
   (function () {
     function pad(n) { return (n < 10 ? "0" : "") + n; }
