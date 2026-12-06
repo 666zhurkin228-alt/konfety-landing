@@ -2,291 +2,264 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Новогодние подарочные наборы сладостей — импортный бокс и «Вкус детства»</title>
-<meta name="description" content="Два готовых новогодних подарка: импортный бокс для молодёжи (Feastables, Reese's, Fanta, Haribo, Chupa Chups) и «Вкус детства» для родителей — 13 видов советских конфет, 500 г.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кулёк — новогодние сладкие подарки: импортный бокс и «Вкус детства»</title>
+<meta name="description" content="Готовые новогодние подарки: импортный бокс для молодёжи (MrBeast, Toxic Waste, Fanta Scream, Haribo) за 1 933 ₽ и «Вкус детства» для родителей — 13 видов советских конфет. Без предоплаты.">
 
 <!-- Превью ссылки в Telegram/VK -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Новогодние подарки: импортный бокс для молодёжи и советские конфеты для родителей">
-<meta property="og:description" content="Feastables, Reese's, Fanta, Haribo и Toxic Waste в одной коробке — или «Птичье молоко», «Мишка» и «Белочка» в крафт-коробке с лентой. Оплата при получении.">
+<meta property="og:title" content="Кулёк — сладкие подарки на Новый год">
+<meta property="og:description" content="Импортный бокс с MrBeast, Toxic Waste и Fanta Scream — 1 933 ₽ вместо 2 500 ₽ на Озоне. Советские конфеты для родителей — 699 ₽. Уже упаковано, оплата при получении.">
 <meta property="og:image" content="https://kulek.shop/og.jpg">
 <meta property="og:url" content="https://kulek.shop/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a12">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg:#f7f1e6; --card:#fffaf1; --ink:#2b1d14; --muted:#6e5a4a;
-    --kraft:#d9c3a0; --gold:#c9982e; --gold-dark:#a87a17;
-    --red:#b3261e; --green:#2f6b3a; --line:#e6d8bf;
+    --bg:#0b0a12; --surface:#15131e; --surface2:#1d1a29; --line:rgba(255,255,255,.09);
+    --text:#f6f2ea; --muted:#a8a199; --gold:#ffcf4a; --gold-d:#d9a514; --red:#ff3b4f; --red-d:#c8102e; --green:#2fdc72;
+    --tg:#229ed9; --nav:64px;
   }
   *{box-sizing:border-box}
-  html{color-scheme:light}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden}
   img{max-width:100%;height:auto;display:block}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-  h1,h2{font-family:Lora,Georgia,serif;line-height:1.15;margin:0}
-  h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px}
+  a{color:inherit}
+  h1,h2,h3{font-family:Montserrat,Manrope,sans-serif;margin:0;line-height:1.05;letter-spacing:-.015em}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+  /* Экраны-слайды */
+  .screen{position:relative;z-index:1;min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
+    display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 14px) 18px 96px;overflow:hidden}
+  .screen.tall{scroll-snap-stop:normal}
+  .inner{width:100%;max-width:1120px;margin:0 auto}
+  .glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.33;pointer-events:none;z-index:-1}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;
+    padding:7px 14px;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .num{font:700 13px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block}
+  h2{font-size:clamp(30px,5vw,52px);font-weight:900}
+  h2 em{font-style:normal;color:var(--gold)}
+  .lead{color:var(--muted);font-size:clamp(16px,1.8vw,19px);margin:12px 0 0;max-width:600px}
+
+  /* Появление при пролистывании */
+  .anim .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .anim .in .rv{opacity:1;transform:none}
+  .in .rv.d1{transition-delay:.08s}.in .rv.d2{transition-delay:.16s}.in .rv.d3{transition-delay:.24s}.in .rv.d4{transition-delay:.32s}.in .rv.d5{transition-delay:.4s}.in .rv.d6{transition-delay:.48s}.in .rv.d7{transition-delay:.56s}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.pulse,.hint-down{animation:none!important}}
+
+  /* Шапка */
+  .nav{position:fixed;top:10px;left:10px;right:10px;z-index:60;max-width:1120px;margin:0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 6px 0 16px;border-radius:18px;background:rgba(20,18,28,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .logo{font:900 22px Montserrat,sans-serif;text-decoration:none;letter-spacing:-.02em}
+  .nav .btn{padding:10px 16px;font-size:14px;border-radius:13px;box-shadow:none}
+
+  /* Кнопки */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;
+    font:800 17px/1.1 Manrope,sans-serif;padding:17px 24px;border-radius:16px;transition:transform .12s,filter .12s;text-align:center}
+  .btn:active{transform:translateY(2px)}
+  .btn-gold{background:var(--gold);color:#1a1206;box-shadow:0 10px 30px rgba(255,207,74,.28)}
+  .btn-gold:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+  .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+  .pulse{animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(255,207,74,.28),0 0 0 0 rgba(255,207,74,.45)}60%{box-shadow:0 10px 30px rgba(255,207,74,.28),0 0 0 14px rgba(255,207,74,0)}}
 
   /* Hero */
-  .hero{padding:40px 0 48px}
-  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
-  .eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--red);background:#fbe3dc;padding:6px 12px;border-radius:999px;margin-bottom:16px}
-  h1{font-size:clamp(34px,6vw,54px);margin-bottom:16px}
-  h1 em{font-style:normal;color:var(--gold-dark)}
-  .lead{font-size:19px;color:var(--muted);margin:0 0 24px}
-  .price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
-  .deal{display:inline-block;margin:0 0 24px;padding:12px 16px 14px;border-radius:16px;background:rgba(224,178,90,.14);
-    border:1px solid rgba(240,200,105,.35);color:#f0c869}
-  .deal-title{font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:8px}
-  .timer{display:flex;gap:8px}
-  .timer div{min-width:62px;text-align:center;background:rgba(0,0,0,.25);border-radius:10px;padding:6px 4px 5px}
-  .timer b{display:block;font-family:Lora,Georgia,serif;font-size:28px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
-  .timer span{font-size:12px;color:#d9c9a3}
-  .cd-inline{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
-  @media (max-width:380px){.timer div{min-width:54px}.timer b{font-size:24px}}
-  .price{font-family:Lora,Georgia,serif;font-size:44px;font-weight:700}
-  .weight{color:var(--muted);font-weight:600}
-  .old-price{font-family:Lora,Georgia,serif;font-size:28px;font-weight:500;opacity:.7;text-decoration:line-through;text-decoration-thickness:2px}
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;text-decoration:none;
-    font-weight:700;font-size:18px;padding:16px 26px;border-radius:14px;box-shadow:0 6px 18px rgba(169,122,23,.3);
-    transition:background .15s,transform .15s}
-  .btn:hover{background:var(--gold-dark);transform:translateY(-1px)}
-  .btn svg{width:22px;height:22px;fill:currentColor}
-  .stock{margin-top:14px;font-weight:600;color:var(--red)}
-  .hero-photo{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(60,35,10,.22)}
+  .hero{text-align:center}
+  .hero h1{font-size:clamp(38px,7.4vw,84px);font-weight:900;margin:20px auto 0;max-width:980px}
+  .hero h1 .g{background:linear-gradient(90deg,var(--gold),#ff8a3d 55%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{margin:16px auto 0;text-align:center}
+  .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .peek{display:flex;justify-content:center;gap:14px;margin-top:30px}
+  .peek a{position:relative;width:min(40vw,230px);border-radius:20px;overflow:hidden;border:1px solid var(--line);text-decoration:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .peek a:first-child{transform:rotate(-4deg)}.peek a:last-child{transform:rotate(4deg)}
+  .peek img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .peek span{position:absolute;left:8px;bottom:8px;background:rgba(11,10,18,.8);backdrop-filter:blur(6px);border-radius:10px;padding:5px 9px;font-weight:800;font-size:13px}
+  .peek b{color:var(--gold)}
+  .countdown{margin-top:22px;font:500 13px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.06em}
+  .countdown b{color:var(--text);font-variant-numeric:tabular-nums}
+  .hint-down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+    font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);animation:bob 1.8s infinite;text-decoration:none}
+  .hint-down svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+  .marquee{position:absolute;left:0;right:0;bottom:-2vw;font:900 22vw/1 Montserrat,sans-serif;white-space:nowrap;color:transparent;
+    -webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;z-index:-1;text-align:center;letter-spacing:-.04em}
 
-  /* Features */
-  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:8px 0 56px}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-  .feat b{display:block;font-family:Lora,Georgia,serif;font-size:28px;color:var(--gold-dark)}
-  .feat span{color:var(--muted);font-size:15px}
-
-  /* Composition */
-  section.block{padding:48px 0;border-top:1px solid var(--line)}
-  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
-  .comp-photo{border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(60,35,10,.15)}
-  .list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px}
-  .list li{display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px dashed var(--line)}
-  .list li:last-child{border-bottom:0}
-  .list .n{color:var(--muted);white-space:nowrap}
-  .list .tot{font-weight:700;background:#f3e7d1;border-radius:0 0 16px 16px}
-  .note{font-size:14px;color:var(--muted);margin-top:12px}
-
-  /* For whom */
-  .whom{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .whom div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-  .whom h3{margin:0 0 6px;font-size:19px}
-  .whom p{margin:0;color:var(--muted);font-size:15.5px}
-
-  /* Steps */
-  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;margin:0;list-style:none}
-  .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 22px 70px;position:relative}
-  .steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;
-    background:var(--gold);color:#fff;font-weight:700;display:grid;place-items:center}
-
-  /* Final CTA */
-  .cta{background:var(--green);color:#fff;border-radius:24px;padding:40px 28px;text-align:center;margin:48px 0}
-  .cta h2{color:#fff}
-  .cta p{opacity:.9;margin:0 0 22px}
-  footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 36px}
-
-  /* New Year: night hero */
-  .hero{position:relative;overflow:hidden;color:#f5efe4;
-    background:radial-gradient(ellipse at 75% 20%,#2a4a78 0%,transparent 55%),linear-gradient(180deg,#0e1f3a 0%,#18345a 100%);
-    padding-top:64px;border-radius:0 0 32px 32px}
-  .hero .lead{color:#c9d4e4}
-  .hero .weight{color:#c9d4e4}
-  .hero .stock{color:#ffb3a8}
-  .hero h1 em{color:#e8b94a}
-  .hero .hero-photo{box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 6px rgba(232,185,74,.25)}
-
-  /* Garland */
-  .garland{position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none}
-  .garland svg{position:absolute;inset:0;width:100%;height:100%}
-  .bulb{position:absolute;width:12px;height:16px;border-radius:50% 50% 45% 45%;transform:translateX(-50%);
-    box-shadow:0 0 10px 2px currentColor;background:currentColor;animation:twinkle 1.8s ease-in-out infinite}
-  .bulb::before{content:"";position:absolute;left:3px;top:-4px;width:6px;height:5px;background:#3b3b3b;border-radius:2px}
-  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
-
-  /* Snow */
-  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-
-  @media (prefers-reduced-motion:reduce){
-    .bulb{animation:none}
-    #snow{display:none}
-  }
-
-  /* Order form */
-  .order{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:left;align-items:start;margin-top:8px}
-  .order label{display:block;font-weight:600;margin-bottom:8px}
-  .qty{display:flex;align-items:center;gap:0;background:#fff;border-radius:12px;width:max-content;overflow:hidden}
-  .qty button{width:52px;height:52px;border:0;background:#fff;color:var(--green);font-size:26px;font-weight:700;cursor:pointer}
-  .qty button:hover{background:#eef5ef}
-  .qty output{min-width:56px;text-align:center;font-size:22px;font-weight:700;color:var(--ink)}
-  .order input[type=text]{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:0;border-radius:12px;color:var(--ink)}
-  .hint{font-size:14px;opacity:.85;margin-top:6px}
-  .total{font-family:Lora,Georgia,serif;font-size:30px;font-weight:700;margin:18px 0 4px}
-  .preview{background:rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;font-size:15px;white-space:pre-line;margin-bottom:18px}
-  .copied{font-size:14px;margin-top:12px;min-height:20px}
-
-  /* FAQ */
-  .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .faq div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-  .faq h3{margin:0 0 6px;font-size:18px}
-  .faq p{margin:0;color:var(--muted);font-size:15.5px}
-
-  /* Sticky mobile button */
-  .sticky{display:none}
-
-  @media (max-width:820px){
-    .hero{padding:58px 0 32px;border-radius:0 0 24px 24px}
-    .hero-grid,.comp-grid{grid-template-columns:1fr;gap:26px}
-    .hero-photo{order:-1}
-    .features{grid-template-columns:repeat(2,1fr)}
-    .whom,.steps,.faq,.order{grid-template-columns:1fr}
-    .cta{padding:32px 18px}
-    .btn{width:100%;justify-content:center}
-    body{padding-bottom:84px}
-    .sticky{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 16px;
-      background:rgba(247,241,230,.95);backdrop-filter:blur(6px);border-top:1px solid var(--line);z-index:10}
-  }
-  /* ===== Новогоднее оформление всей страницы ===== */
-  :root{--night:#0e1f3a;--night2:#15304f;--snow:#f4f8ff;--gold-l:#e8b94a;--xred:#a51f1f;--on-night:#eef2f8;--on-night-muted:#b9c6d9}
-  html{background:var(--night)}
-  body{color:var(--on-night);background:
-    radial-gradient(1.5px 1.5px at 20px 30px,rgba(255,255,255,.6),transparent 60%),
-    radial-gradient(1px 1px at 95px 85px,rgba(255,255,255,.45),transparent 60%),
-    radial-gradient(1.5px 1.5px at 165px 20px,rgba(255,255,255,.35),transparent 60%),
-    radial-gradient(1px 1px at 135px 140px,rgba(255,255,255,.5),transparent 60%),
-    radial-gradient(1px 1px at 50px 120px,rgba(232,185,74,.5),transparent 60%),
-    linear-gradient(180deg,var(--night) 0%,var(--night2) 55%,#1b3a5e 100%);
-    background-size:200px 160px,200px 160px,200px 160px,200px 160px,200px 160px,100% 100%}
-
-  .hero{background:radial-gradient(ellipse at 75% 20%,rgba(60,100,160,.5),transparent 55%);border-radius:0}
-  section.block{border-top:0}
-  h2{color:#f6e7c4}
-  section.block h2::before{content:"❄";color:var(--gold-l);margin-right:12px;font-size:.8em;vertical-align:.08em}
-  .note{color:var(--on-night-muted)}
-
-  /* Светлые карточки-«бирки» со снежными шапками */
-  .feat,.list,.whom div,.steps li,.faq div{color:var(--ink);position:relative;border-color:#ead9b8;box-shadow:0 10px 26px rgba(0,0,0,.28)}
-  .feat::after,.list::after,.whom div::after,.steps li::after,.faq div::after{content:"";position:absolute;left:12px;right:20px;top:-8px;height:15px;
-    background:var(--snow);border-radius:14px 20px 10px 18px / 10px 13px 8px 11px;box-shadow:0 2px 3px rgba(70,100,145,.35)}
-  .steps li::after{left:16px}
-  .comp-photo{box-shadow:0 14px 34px rgba(0,0,0,.4)}
-
-  /* Сугробы */
-  .drift{position:absolute;left:0;right:0;bottom:-1px;height:38px;pointer-events:none}
-  .drift svg{width:100%;height:100%;display:block}
-
-  /* Форма заказа — подарочная коробка */
-  .cta{position:relative;background:linear-gradient(160deg,#c0302a 0%,#8d1818 100%);margin-top:72px;
-    box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 0 0 3px rgba(232,185,74,.55)}
-  .cta::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;transform:translateX(-50%);
-    background:linear-gradient(90deg,#c9982e,#f0cc6a,#c9982e);opacity:.25;pointer-events:none}
-  .cta > *{position:relative}
-  .bow{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:56px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-  .qty button{color:var(--xred)}
-  .qty button:hover{background:#fbeaea}
-  .preview{background:rgba(0,0,0,.18)}
-
-  /* Подвал — снежная земля */
-  footer{position:relative;margin-top:30px;padding:0;color:var(--ink)}
-  footer .ground{background:var(--snow);padding:18px 16px 40px;font-weight:600}
-  footer .ground small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
-  footer .drift{position:static;height:44px}
-
-  .sticky{background:rgba(14,31,58,.92);border-top-color:rgba(255,255,255,.12)}
-
-  /* Два товара в шапке */
-  .hero-head{max-width:760px}
-  .products{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
-  .pcard{display:flex;flex-direction:column;background:rgba(255,255,255,.06);border:1px solid rgba(232,185,74,.4);
-    border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-  .pcard > a{display:block;overflow:hidden}
-  .pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
-  .pcard > a:hover img{transform:scale(1.03)}
-  .pbody{display:flex;flex-direction:column;gap:10px;padding:20px 22px 24px;flex:1}
-  .ptag{align-self:flex-start;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
-    padding:5px 11px;border-radius:999px;background:#fbe3dc;color:var(--red)}
-  .ptag.young{background:#dcebff;color:#1d4f9a}
-  .pcard h3{margin:0;font-family:Lora,Georgia,serif;font-size:28px;color:#fff}
-  .pcard p{margin:0;color:#c9d4e4;font-size:16px}
-  .pcard .price-row{margin:4px 0 0}
-  .pcard .price{font-size:38px;color:#fff}
-  .pcard .deal{margin:0}
-  .pcard .btn{margin-top:auto;justify-content:center}
-  .perks{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:8px;color:#c9d4e4;font-size:15.5px}
-  .price-ask{font-family:Lora,Georgia,serif;font-size:26px;font-weight:700;color:#fff}
-  .save{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(224,178,90,.14);
-    border:1px solid rgba(240,204,106,.45);color:#f6e7c4;font-size:15px}
-  .save b{color:#fff;font-size:17px}
-  .save s{opacity:.75}
-  .save-badge{display:inline-block;background:#c8372d;color:#fff;font-weight:800;font-size:14px;padding:5px 10px;border-radius:999px;
-    transform:rotate(-3deg);align-self:center}
-  .compare{margin:18px 0 0;border-radius:16px;overflow:hidden;border:1px solid rgba(240,204,106,.45)}
-  .compare div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:16px}
-  .compare div+div{border-top:1px solid rgba(255,255,255,.12)}
-  .compare .them{color:var(--on-night-muted)}
-  .compare .us{background:rgba(224,178,90,.16);font-weight:700;color:#fff}
-  .compare .win{background:#c8372d;color:#fff;font-weight:800}
-  .tagopt{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:12px;
-    background:rgba(0,0,0,.18);border:2px dashed rgba(240,204,106,.6);cursor:pointer;font-weight:600}
-  .tagopt:has(input:checked){border-style:solid;border-color:#f0cc6a;background:rgba(0,0,0,.28)}
-  .tagopt input{accent-color:#f0cc6a;width:18px;height:18px;margin:2px 0 0;flex:none}
-  .tagopt small{display:block;font-weight:400;opacity:.85;margin-top:2px}
-  .order .tagopt{margin:0 0 18px}
-  .tagfields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-8px 0 18px}
-  .tagfields[hidden]{display:none}
-  .order .tagfields input{padding:11px 14px;font-size:15px}
-
-  /* Разделы товаров */
-  .sec-lead{max-width:760px;margin:-6px 0 26px;color:var(--on-night-muted);font-size:18px}
-  .prod-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .btn-ghost{background:transparent;border:2px solid var(--gold-l);color:#f6e7c4;box-shadow:none}
-  .btn-ghost:hover{background:rgba(232,185,74,.15)}
-
-  /* Галерея-листалка */
-  .gallery{position:relative;max-width:520px;width:100%;justify-self:center}
-  .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;
-    box-shadow:0 14px 34px rgba(0,0,0,.4);scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+  /* Экран товара */
+  .prod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+  .visual{position:relative;justify-self:center}
+  .gallery{position:relative;--h:min(60svh,560px)}
+  .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:26px;scrollbar-width:none;height:var(--h);width:calc(var(--h)*.75);
+    box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px var(--line);scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .g-track::-webkit-scrollbar{display:none}
-  .g-track img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:center}
-  .g-btn{position:absolute;top:calc(50% - 14px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;
-    background:rgba(255,255,255,.92);color:var(--ink);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);
-    display:grid;place-items:center;padding:0 0 4px}
-  .g-btn:hover{background:#fff}
+  .g-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+  .g-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;
+    font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
   .g-btn[disabled]{opacity:0;pointer-events:none}
-  .g-prev{left:12px}.g-next{right:12px}
-  .g-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
-  .g-dots button{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .2s}
-  .g-dots button.on{width:26px;background:var(--gold-l)}
+  .g-prev{left:10px}.g-next{right:10px}
+  .g-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+  .g-dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .2s}
+  .g-dots button.on{width:24px;background:var(--gold)}
+  .swipe-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(11,10,18,.75);backdrop-filter:blur(6px);border-radius:999px;
+    padding:6px 12px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+  .float{position:absolute;z-index:3;background:rgba(21,19,30,.88);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:14px;padding:8px 12px;
+    font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .float small{display:block;font:500 10.5px "JetBrains Mono",monospace;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+  .f1{left:-64px;top:30%}.f2{right:-70px;top:46%}.f3{left:-50px;top:62%}
+  .info .tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+  .tag{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+  .tag.hot{background:rgba(255,59,79,.14);border-color:rgba(255,59,79,.4);color:#ff9aa6}
+  .pricebox{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:20px 0 0}
+  .price{font:900 clamp(40px,5vw,56px)/1 Montserrat,sans-serif}
+  .old{font:700 20px Manrope;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+  .note{font:500 12px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.04em}
+  .save{display:inline-flex;align-items:center;background:var(--red);color:#fff;font:900 14px Montserrat;padding:7px 12px;border-radius:12px;transform:rotate(-3deg);box-shadow:0 8px 20px rgba(255,59,79,.35)}
+  .stock{font-weight:800;color:#ff9aa6;font-size:14px;margin-top:10px}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .acts .btn{flex:1 1 220px}
+  .tagopt{display:flex;align-items:flex-start;gap:12px;margin:18px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,207,74,.07);border:1px dashed rgba(255,207,74,.55);cursor:pointer;font-weight:700;line-height:1.35;font-size:15px}
+  .tagopt:has(input:checked){border-style:solid;background:rgba(255,207,74,.14)}
+  .tagopt input{accent-color:var(--gold);width:20px;height:20px;margin:1px 0 0;flex:none}
+  .tagopt small{display:block;font-weight:600;color:var(--muted)}
 
-  /* Выбор набора в форме */
-  .pick{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
-  .pick label{display:flex;align-items:center;gap:10px;margin:0;background:rgba(0,0,0,.18);border:2px solid transparent;
-    border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600}
-  .pick label:has(input:checked){border-color:#f0cc6a;background:rgba(0,0,0,.28)}
-  .pick input{accent-color:#f0cc6a;width:18px;height:18px;margin:0}
-  .pick small{margin-left:auto;font-weight:400;opacity:.9;white-space:nowrap}
+  /* Что внутри: карточки появляются по очереди */
+  .items{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .item{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;min-height:128px}
+  .item .e{font-size:34px;line-height:1}
+  .item b{display:block;margin-top:10px;font-size:15.5px;line-height:1.25}
+  .item small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+  .item .lbl{position:absolute;top:12px;right:12px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#1a1206;border-radius:999px;padding:4px 7px}
+  .item.total{background:linear-gradient(135deg,rgba(255,207,74,.18),rgba(255,59,79,.16));border-color:rgba(255,207,74,.4);display:flex;flex-direction:column;justify-content:center}
+  .item.total b{font:900 26px Montserrat;margin:0}
+  .fine{font-size:13.5px;color:var(--muted);margin:16px 0 0}
 
-  @media (max-width:820px){
-    .products{grid-template-columns:1fr}
-    .g-btn{width:40px;height:40px;font-size:24px}
+  /* Дешевле */
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin-top:30px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px}
+  .vcard.win{border-color:rgba(47,220,114,.5);background:linear-gradient(160deg,rgba(47,220,114,.12),var(--surface) 60%)}
+  .vcard .mono{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .vcard .big{font:900 clamp(40px,6vw,64px)/1 Montserrat;margin:12px 0}
+  .vcard:not(.win) .big{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:4px}
+  .vcard.win .big{color:var(--green)}
+  .vcard ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:var(--muted);font-size:15px}
+  .arrow{font:900 40px Montserrat;color:var(--gold)}
+  .saving{margin-top:22px;text-align:center;font:900 clamp(22px,3vw,30px) Montserrat}
+  .saving b{color:var(--gold);font-variant-numeric:tabular-nums}
+
+  /* Кому + оба */
+  .whom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+  .whom button{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;transition:border-color .15s,transform .15s}
+  .whom button:hover,.whom button:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+  .whom .e{font-size:28px}
+  .whom b{display:block;font-size:15.5px}
+  .whom small{color:var(--muted);font-weight:600;font-size:13px}
+  .bundle{margin-top:18px;border-radius:24px;padding:20px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;
+    background:linear-gradient(120deg,rgba(255,207,74,.16),rgba(255,59,79,.16));border:1px solid rgba(255,207,74,.35)}
+  .bundle .pics{display:flex}
+  .bundle .pics img{width:86px;height:86px;object-fit:cover;border-radius:16px;border:3px solid var(--bg)}
+  .bundle .pics img+img{margin-left:-26px;transform:rotate(6deg)}
+  .bundle h3{font-size:21px;font-weight:900}
+  .bundle p{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+  /* Срочность + шаги */
+  .timer{display:flex;gap:8px;margin-top:20px}
+  .timer div{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:82px;padding:12px 0 10px;text-align:center}
+  .timer b{display:block;font:900 34px/1 Montserrat;font-variant-numeric:tabular-nums}
+  .timer span{font:500 11px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.06em}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+  .steps div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+  .steps .mono{color:var(--gold);font-size:12px;letter-spacing:.12em}
+  .steps b{display:block;font-size:17px;margin:8px 0 4px}
+  .steps p{margin:0;color:var(--muted);font-size:14.5px}
+  .faq{display:grid;gap:8px;margin-top:22px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+  .faq summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{margin:0 0 14px;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+
+  /* Форма */
+  .order{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px}
+  .panel label.l{display:block;font-weight:800;margin:0 0 8px}
+  .pick{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+  .pick label{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;font-weight:700}
+  .pick label:has(input:checked){border-color:var(--gold);background:rgba(255,207,74,.1)}
+  .pick input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+  .pick small{margin-left:auto;font-weight:800;white-space:nowrap}
+  .panel .tagopt{margin:0 0 16px}
+  .tagfields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-6px 0 16px}
+  .tagfields[hidden]{display:none}
+  .tagfields input{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text)}
+  .qty{display:inline-flex;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .qty button{border:0;background:none;font:800 24px Manrope;width:50px;height:48px;cursor:pointer;color:var(--text)}
+  .qty output{min-width:40px;text-align:center;font:900 21px Montserrat}
+  .total{font:900 40px Montserrat;margin:14px 0 0;color:var(--gold)}
+  .hint{font-size:13.5px;color:var(--muted)}
+  .preview{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px;white-space:pre-wrap;font-size:14.5px;margin-bottom:12px;min-height:118px}
+  .send{display:grid;gap:10px}
+  .btn-white{background:#fff;color:#111}
+  .copied{font-size:13.5px;min-height:18px;margin-top:8px;color:var(--gold)}
+  footer{margin-top:34px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+
+  /* Точки-навигация по экранам */
+  .rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:9px}
+  .rail a{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.22);transition:height .25s,background .25s}
+  .rail a.on{height:26px;background:var(--gold)}
+
+  /* Липкая панель покупки */
+  .sticky{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;
+    background:rgba(21,19,30,.9);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:8px 8px 8px 16px;
+    box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .3s,opacity .3s}
+  .sticky.hide{transform:translateY(150%);opacity:0;pointer-events:none}
+  .sticky .info{flex:1;min-width:0;line-height:1.2}
+  .sticky .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky .info span{font:900 19px Montserrat}
+  .sticky .info s{color:var(--muted);font-size:13px;margin-left:6px}
+  .sticky .btn{padding:13px 18px;font-size:15.5px;white-space:nowrap;box-shadow:none}
+
+  @media (max-width:900px){
+    .prod,.two,.order{grid-template-columns:1fr}
+    .prod{gap:22px;text-align:left}
+    .items{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}
+    .item{min-height:0;padding:12px;border-radius:16px}
+    .item .e{font-size:26px}.item b{font-size:14px;margin-top:6px}
+    .vs{grid-template-columns:1fr;gap:10px}.arrow{text-align:center;transform:rotate(90deg);font-size:30px}
+    .whom{grid-template-columns:1fr 1fr}
+    .bundle{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .steps{grid-template-columns:1fr}
+    .rail{right:6px}
+    .f1{left:-10px}.f2{right:-12px}.f3{left:-8px}
+    .gallery{--h:min(50svh,470px)}
+    .float{display:none}
+    .prod .info .tags,.prod .fine{display:none}
+    .prod .lead{font-size:15px;margin-top:8px}
+    .prod h2{font-size:34px}
+    .prod .pricebox{margin-top:12px}
+    .prod .acts{margin-top:14px}
   }
-  @media (max-width:820px){
-    body{padding-bottom:0}
-    footer .ground{padding-bottom:110px}
-    .bow{font-size:46px;top:-28px}
+  @media (max-width:420px){
+    .screen{padding-left:14px;padding-right:14px}
+    .gallery{--h:min(42svh,400px)}
+    .acts .btn{flex-basis:100%}
+    .whom button{padding:12px}
+    .timer div{width:68px}
+    .tagfields{grid-template-columns:1fr}
   }
+  @media (min-width:901px){ .sticky{bottom:18px} }
 </style>
+
+<script>document.documentElement.classList.add("anim")</script>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -303,379 +276,439 @@
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114789849" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-<header class="hero">
-  <div class="garland" id="garland" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-head">
-      <span class="eyebrow">Новогодние подарки</span>
-      <h1>Сладкий подарок <em>для всей семьи</em></h1>
-      <p class="lead">Два готовых набора: трендовые импортные сладости для молодёжи и советская классика для родителей. Упаковывать не нужно, оплата при получении.</p>
+<nav class="nav">
+  <a class="logo" href="#top">🍬 Кулёк</a>
+  <a class="btn btn-gold" href="#order">Заказать</a>
+</nav>
+<div class="rail" id="rail" aria-hidden="true"></div>
+
+<!-- 1. Hero -->
+<section class="screen hero" id="top" data-sticky="none">
+  <div class="glow" style="background:#ff3b4f;left:-25vmax;top:-30vmax"></div>
+  <div class="glow" style="background:#ffcf4a;right:-30vmax;bottom:-40vmax;opacity:.2"></div>
+  <div class="inner">
+    <span class="eyebrow rv"><i></i>Новогодние подарки · без предоплаты</span>
+    <h1 class="rv d1">Сладкий подарок, который <span class="g">реально ждут</span></h1>
+    <p class="lead rv d2">Готовые боксы: хиты из TikTok — молодёжи, советская классика — родителям. Уже упаковано. Листай ↓</p>
+    <div class="peek rv d3">
+      <a href="#import"><img src="img/hero-import.jpg" alt="Импортный бокс" width="1200" height="900"><span>Импортный · <b class="js-price-import">1 933 ₽</b></span></a>
+      <a href="#parents"><img src="img/hero-parents.jpg" alt="«Вкус детства»" width="1200" height="900"><span>Родителям · <b class="js-price-soviet">699 ₽</b></span></a>
     </div>
-
-    <div class="products">
-      <div class="pcard">
-        <a href="#import"><img src="img/hero-import.jpg" alt="Импортный бокс со снеговиком: внутри Feastables, Reese's, Fanta" width="1200" height="900"></a>
-        <div class="pbody">
-          <span class="ptag young">Для молодёжи</span>
-          <h3>Импортный бокс</h3>
-          <p>7 трендовых сладостей из-за границы: Feastables от MrBeast, Reese's, Fanta, Haribo, Chupa Chups, Toxic Waste, Nutella.</p>
-          <div class="price-row">
-            <span class="price" id="import-hero-price">1 933 ₽</span>
-            <span class="save-badge">экономия 500+ ₽</span>
-          </div>
-          <div class="save">
-            <span>На Озоне по отдельности — <s>от 2 500 ₽</s></span>
-            <b>У нас всё в одной коробке дешевле больше чем на 500 ₽</b>
-          </div>
-          <ul class="perks">
-            <li>🎁 Коробка со снеговиком</li>
-            <li>🏷️ Бирка с надписью «от кого — кому» — +100 ₽</li>
-            <li>📦 Внутри прочная почтовая коробка — ничего не помнётся</li>
-            <li>🥜 Есть орехи: миндаль и арахис</li>
-          </ul>
-          <a class="btn" href="#import">Смотреть бокс</a>
-        </div>
-      </div>
-
-      <div class="pcard">
-        <a href="#parents"><img src="img/hero-parents.jpg" alt="Две крафт-коробки с советскими конфетами, перевязанные лентой" width="1200" height="900"></a>
-        <div class="pbody">
-          <span class="ptag">Для родителей</span>
-          <h3>«Вкус детства»</h3>
-          <p>13 видов советских конфет, 31 штука, 500 г: «Птичье молоко», «Мишка косолапый», «Белочка» и другие.</p>
-          <div class="price-row">
-            <s class="old-price" id="old-price">699 ₽</s>
-            <span class="price" id="hero-price">549 ₽</span>
-          </div>
-          <div class="deal" id="deal">
-            <div class="deal-title">Скидка до 3 декабря. До конца осталось:</div>
-            <div class="timer" role="timer" aria-live="off">
-              <div><b id="t-d">0</b><span>дней</span></div>
-              <div><b id="t-h">00</b><span>часов</span></div>
-              <div><b id="t-m">00</b><span>минут</span></div>
-              <div><b id="t-s">00</b><span>секунд</span></div>
-            </div>
-          </div>
-          <a class="btn" href="#parents">Смотреть набор</a>
-        </div>
-      </div>
-    </div>
-    <div class="stock">Первая партия ограничена · оплата при получении · самовывоз</div>
+    <div class="countdown rv d4">до Нового года <b id="ny-left">…</b> · заказы до <b class="order-by">25 декабря</b></div>
   </div>
-  <div class="drift" aria-hidden="true">
-    <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 40 V22 C80 6 160 30 260 18 S430 2 540 16 S720 32 830 14 S1020 4 1100 20 S1180 26 1200 18 V40 Z" fill="rgba(244,248,255,.18)"/><path d="M0 40 V30 C120 18 210 36 330 26 S520 14 640 28 S860 38 960 26 S1140 20 1200 30 V40 Z" fill="rgba(244,248,255,.35)"/></svg>
-  </div>
-</header>
+  <div class="marquee" aria-hidden="true">КУЛЁК</div>
+  <a class="hint-down" href="#import">листай<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
 
-<div class="wrap">
-  <div class="features">
-    <div class="feat"><b>2</b><span>готовых набора: для молодёжи и для родителей</span></div>
-    <div class="feat"><b>🎁</b><span>уже упаковано, к боксу — бирка «от кого — кому» за 100 ₽</span></div>
-    <div class="feat"><b>₽</b><span>оплата при получении, без предоплаты</span></div>
-    <div class="feat"><b>📍</b><span>самовывоз в удобное время</span></div>
-  </div>
-</div>
-
-<section class="block" id="import">
-  <div class="wrap">
-    <h2>Импортный бокс — подарок для молодёжи</h2>
-    <p class="sec-lead">Подростку, студенту, другу или брату. Сладости, которые обычно видят только в YouTube и TikTok, собраны в одной коробке со снеговиком.</p>
-    <div class="comp-grid">
+<!-- 2. Импортный бокс -->
+<section class="screen" id="import" data-sticky="import">
+  <div class="glow" style="background:#ff8a3d;right:-35vmax;top:-20vmax;opacity:.22"></div>
+  <div class="inner prod">
+    <div class="visual rv">
       <div class="gallery" aria-label="Фото импортного бокса">
         <div class="g-track">
-          <img src="img/import-1-oblozhka.jpg" alt="Импортный бокс со снеговиком — подарок для молодёжи" width="900" height="1200" loading="lazy">
+          <img src="img/import-1-oblozhka.jpg" alt="Импортный бокс со снеговиком — подарок для молодёжи" width="900" height="1200">
           <img src="img/import-2-sostav.jpg" alt="Состав: Fanta, Haribo, Chupa Chups, Reese's, Feastables, Nutella, Toxic Waste" width="900" height="1200" loading="lazy">
           <img src="img/import-3-vnutri.jpg" alt="Открытый бокс: внутри Fanta, Feastables, Nutella, Reese's" width="900" height="1200" loading="lazy">
           <img src="img/import-4-birka.jpg" alt="Коробка с биркой для подписи" width="900" height="1200" loading="lazy">
           <img src="img/import-5-upakovka.jpg" alt="Бокс в прочной почтовой коробке" width="900" height="1200" loading="lazy">
         </div>
+        <div class="swipe-hint">← листай фото →</div>
         <button type="button" class="g-btn g-prev" aria-label="Предыдущее фото">‹</button>
         <button type="button" class="g-btn g-next" aria-label="Следующее фото">›</button>
         <div class="g-dots"></div>
       </div>
-      <div>
-        <ul class="list">
-          <li><span>Шоколад Feastables от MrBeast</span><span class="n">с миндалём</span></li>
-          <li><span>Reese's</span><span class="n">арахисовая паста</span></li>
-          <li><span>Fanta со Scream</span><span class="n">банка</span></li>
-          <li><span>Haribo «Гарри Поттер»</span><span class="n">мармелад</span></li>
-          <li><span>Chupa Chups «Очень странные дела»</span><span class="n">5 вкусов</span></li>
-          <li><span>Toxic Waste</span><span class="n">очень кислый</span></li>
-          <li><span>Nutella</span><span class="n">мини-баночка</span></li>
-          <li class="tot"><span>Итого</span><span class="n">7 сладостей</span></li>
-        </ul>
-        <div class="compare" aria-label="Сравнение цены">
-          <div class="them"><span>Собрать то же самое на Озоне по отдельности</span><span>от 2 500 ₽</span></div>
-          <div class="us"><span>Импортный бокс, уже собран и упакован</span><span>1 933 ₽</span></div>
-          <div class="win"><span>Ваша экономия</span><span>больше 500 ₽</span></div>
-        </div>
-        <label class="tagopt"><input type="checkbox" class="tag-check"> <span>Добавить бирку с надписью «от кого — кому» — +100 ₽<small>Подпишем от руки, имена укажете при заказе</small></span></label>
-        <p class="note">Коробка со снеговиком, внутри прочная почтовая коробка. Состав может немного отличаться. Есть орехи: миндаль в Feastables, арахис в Reese's.</p>
-        <div class="prod-cta">
-          <a class="btn" href="#order" data-product="import">Заказать бокс за 1 933 ₽</a>
-          <a class="btn btn-ghost" id="import-tg" href="#" target="_blank" rel="noopener">Спросить в Telegram</a>
-        </div>
+      <div class="float f1 rv d3"><small>YouTube-хит</small>MrBeast</div>
+      <div class="float f2 rv d4"><small>TikTok</small>Toxic Waste ☢️</div>
+      <div class="float f3 rv d5"><small>лимитка</small>Fanta Scream</div>
+    </div>
+    <div class="info">
+      <span class="num rv">01 · для молодёжи</span>
+      <h2 class="rv d1">Импортный <em>бокс</em></h2>
+      <p class="lead rv d2">7 сладостей, которые видели в TikTok и у MrBeast, — в одной коробке со снеговиком. Подростку, студенту, другу.</p>
+      <div class="pricebox rv d3">
+        <span class="price js-price-import">1 933 ₽</span>
+        <span><span class="old js-ozon">2 500 ₽</span> <span class="note">на Озоне</span></span>
+        <span class="save">−<span class="js-save">567 ₽</span></span>
+      </div>
+      <div class="stock js-stock" hidden></div>
+      <div class="acts rv d4">
+        <a class="btn btn-gold pulse buy-now" data-buy="import" href="#order" target="_blank" rel="noopener">Хочу бокс →</a>
+        <a class="btn btn-ghost" href="#import-in">Что внутри ↓</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block" id="parents">
-  <div class="wrap">
-    <h2>«Вкус детства» — подарок родителям</h2>
-    <p class="sec-lead">Маме, папе и бабушке. Те самые конфеты, которые они помнят с детства: повод вспомнить и поговорить за чаем.</p>
-    <div class="comp-grid">
+<!-- 3. Что внутри бокса -->
+<section class="screen tall" id="import-in" data-sticky="import">
+  <div class="inner">
+    <span class="num rv">02 · что внутри</span>
+    <h2 class="rv d1">7 хитов, которые <em>оценят</em></h2>
+    <div class="items">
+      <div class="item rv d1"><span class="lbl">хит</span><div class="e">🍫</div><b>Feastables от MrBeast</b><small>шоколад с миндалём</small></div>
+      <div class="item rv d2"><div class="e">🥜</div><b>Reese's</b><small>арахисовая паста в шоколаде</small></div>
+      <div class="item rv d3"><span class="lbl">лимитка</span><div class="e">🥤</div><b>Fanta Scream</b><small>банка из коллаборации</small></div>
+      <div class="item rv d4"><div class="e">🧸</div><b>Haribo «Гарри Поттер»</b><small>мармелад</small></div>
+      <div class="item rv d5"><div class="e">🍭</div><b>Chupa Chups «Очень странные дела»</b><small>5 вкусов</small></div>
+      <div class="item rv d6"><span class="lbl">челлендж</span><div class="e">☢️</div><b>Toxic Waste</b><small>самая кислая конфета</small></div>
+      <div class="item rv d7"><div class="e">🌰</div><b>Nutella</b><small>мини-баночка</small></div>
+      <div class="item total rv d7"><small>всё вместе</small><b class="js-price-import">1 933 ₽</b></div>
+    </div>
+    <label class="tagopt rv d5"><input type="checkbox" class="tag-check"> <span>Добавить бирку «от кого — кому» — +<span class="js-tag">100 ₽</span><small>Подпишем от руки, имена укажете в сообщении</small></span></label>
+    <div class="acts rv d6">
+      <a class="btn btn-gold buy-now" data-buy="import" href="#order" target="_blank" rel="noopener">Заказать бокс в Telegram →</a>
+      <a class="btn btn-ghost" id="import-tg" href="#" target="_blank" rel="noopener">Задать вопрос</a>
+    </div>
+    <p class="fine rv d7">Состав может немного отличаться. Есть орехи: миндаль в Feastables, арахис в Reese's.</p>
+  </div>
+</section>
+
+<!-- 4. Дешевле -->
+<section class="screen" id="cheaper" data-sticky="import">
+  <div class="glow" style="background:#2fdc72;left:-30vmax;bottom:-40vmax;opacity:.16"></div>
+  <div class="inner">
+    <span class="num rv">03 · честное сравнение</span>
+    <h2 class="rv d1">Собрать самому — <em>дороже</em></h2>
+    <div class="vs">
+      <div class="vcard rv d2"><span class="mono">по отдельности на Озоне</span><div class="big js-ozon">2 500 ₽</div>
+        <ul><li>✕ 7 заказов и разные сроки</li><li>✕ упаковку искать самому</li><li>✕ что-то может закончиться</li></ul></div>
+      <div class="arrow rv d3">→</div>
+      <div class="vcard win rv d4"><span class="mono">импортный бокс от Кулька</span><div class="big js-price-import">1 933 ₽</div>
+        <ul><li>✓ всё в одной коробке</li><li>✓ одно сообщение в Telegram</li><li>✓ оплата при получении</li></ul></div>
+    </div>
+    <div class="saving rv d5">Экономия — <b id="save-count">0 ₽</b></div>
+  </div>
+</section>
+
+<!-- 5. Вкус детства -->
+<section class="screen" id="parents" data-sticky="soviet">
+  <div class="glow" style="background:#ff3b4f;left:-35vmax;top:-25vmax;opacity:.22"></div>
+  <div class="inner prod">
+    <div class="visual rv">
       <div class="gallery" aria-label="Фото набора «Вкус детства»">
         <div class="g-track">
           <img src="img/parents-1-oblozhka.jpg" alt="Две крафт-коробки с советскими конфетами, с розовой и золотой лентой" width="900" height="1200" loading="lazy">
           <img src="img/parents-2-sostav.jpg" alt="Состав набора: 31 конфета, 13 видов, разложены на столе" width="900" height="1200" loading="lazy">
           <img src="img/parents-3-podarok.jpg" alt="Крафт-коробка с золотой лентой — подарок маме, папе и бабушке" width="900" height="1200" loading="lazy">
         </div>
+        <div class="swipe-hint">← листай фото →</div>
         <button type="button" class="g-btn g-prev" aria-label="Предыдущее фото">‹</button>
         <button type="button" class="g-btn g-next" aria-label="Следующее фото">›</button>
         <div class="g-dots"></div>
       </div>
-      <div>
-        <ul class="list">
-          <li><span>Птичье молоко</span><span class="n">6 шт.</span></li>
-          <li><span>Грильяж</span><span class="n">4 шт.</span></li>
-          <li><span>Бабаевские шоколадные</span><span class="n">3 шт.</span></li>
-          <li><span>Мишка косолапый</span><span class="n">2 шт.</span></li>
-          <li><span>Белочка</span><span class="n">3 шт.</span></li>
-          <li><span>Красная шапочка</span><span class="n">2 шт.</span></li>
-          <li><span>Красный мак</span><span class="n">2 шт.</span></li>
-          <li><span>Халва глазированная</span><span class="n">2 шт.</span></li>
-          <li><span>Вафельная «Коровка»</span><span class="n">2 шт.</span></li>
-          <li><span>Кедровый орех «Дары Сибири»</span><span class="n">1 шт.</span></li>
-          <li><span>Батончик</span><span class="n">2 шт.</span></li>
-          <li><span>Трюфель</span><span class="n">1 шт.</span></li>
-          <li><span>Бабаевские</span><span class="n">1 шт.</span></li>
-          <li class="tot"><span>Итого</span><span class="n">31 конфета · от 500 г</span></li>
-        </ul>
-        <p class="note">Конфеты фабричные, в оригинальных обёртках. Крафт-коробка с окошком, лента и открытка в подарок. Состав может немного отличаться. Есть конфеты с орехами.</p>
-        <div class="prod-cta">
-          <a class="btn" href="#order" data-product="soviet" id="parents-btn">Заказать за 549 ₽</a>
-        </div>
+      <div class="float f1 rv d3"><small>6 штук</small>Птичье молоко</div>
+      <div class="float f2 rv d4"><small>классика</small>Мишка косолапый 🐻</div>
+      <div class="float f3 rv d5"><small>13 видов</small>31 конфета</div>
+    </div>
+    <div class="info">
+      <span class="num rv">04 · для родителей</span>
+      <h2 class="rv d1">«Вкус <em>детства</em>»</h2>
+      <p class="lead rv d2">Те самые советские конфеты, которые мама и папа помнят с детства. Крафт-коробка с лентой и открыткой, 500 г.</p>
+      <div class="info tags rv d3"><span class="tag">Птичье молоко</span><span class="tag">Мишка косолапый</span><span class="tag">Белочка</span><span class="tag">Грильяж</span><span class="tag">+9 видов</span></div>
+      <div class="pricebox rv d3"><span class="price js-price-soviet">699 ₽</span><span class="note">13 видов · 31 конфета · 500 г</span></div>
+      <div class="stock js-stock" hidden></div>
+      <div class="acts rv d4">
+        <a class="btn btn-gold buy-now" data-buy="soviet" href="#order" target="_blank" rel="noopener">Хочу набор →</a>
+        <a class="btn btn-ghost" href="#order" data-product="soviet">Выбрать количество</a>
+      </div>
+      <p class="fine rv d5">Фабричные конфеты в оригинальных обёртках. Есть конфеты с орехами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Кому дарим + оба -->
+<section class="screen" id="whom" data-sticky="both">
+  <div class="inner">
+    <span class="num rv">05 · подбор</span>
+    <h2 class="rv d1">Кому <em>дарим?</em></h2>
+    <div class="whom">
+      <button type="button" class="rv d1" data-product="import"><span class="e">🎮</span><span><b>Подростку</b><small>импортный бокс</small></span></button>
+      <button type="button" class="rv d2" data-product="import"><span class="e">🎓</span><span><b>Студенту, другу</b><small>импортный бокс</small></span></button>
+      <button type="button" class="rv d3" data-product="import"><span class="e">🧑‍🤝‍🧑</span><span><b>Брату, сестре</b><small>импортный бокс</small></span></button>
+      <button type="button" class="rv d4" data-product="soviet"><span class="e">👩‍❤️‍👨</span><span><b>Маме и папе</b><small>«Вкус детства»</small></span></button>
+      <button type="button" class="rv d5" data-product="soviet"><span class="e">👵</span><span><b>Бабушке, дедушке</b><small>«Вкус детства»</small></span></button>
+      <button type="button" class="rv d6" data-product="soviet"><span class="e">💼</span><span><b>Коллеге, учителю</b><small>«Вкус детства»</small></span></button>
+    </div>
+    <div class="bundle rv d6">
+      <div class="pics"><img src="img/hero-import.jpg" alt="" width="1200" height="900" loading="lazy"><img src="img/hero-parents.jpg" alt="" width="1200" height="900" loading="lazy"></div>
+      <div><h3>Всей семье — одним заказом</h3><p>Бокс младшим + «Вкус детства» родителям: <b class="js-bundle">2 632 ₽</b>, одна встреча.</p></div>
+      <a class="btn btn-gold buy-now" data-buy="both" href="#order" target="_blank" rel="noopener">Хочу оба →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Срочность, шаги, вопросы -->
+<section class="screen tall" id="how" data-sticky="current">
+  <div class="inner two">
+    <div>
+      <span class="num rv">06 · успейте к празднику</span>
+      <h2 class="rv d1">Партия <em>ограничена</em></h2>
+      <p class="lead rv d2">Наборы собираем вручную. Закажите до <span class="order-by">25 декабря</span>, чтобы точно забрать подарок до праздника.</p>
+      <div class="timer rv d3" role="timer" aria-label="До Нового года">
+        <div><b id="t-d">0</b><span id="t-dw">дней</span></div>
+        <div><b id="t-h">00</b><span>часов</span></div>
+        <div><b id="t-m">00</b><span>минут</span></div>
+        <div><b id="t-s">00</b><span>секунд</span></div>
+      </div>
+      <div class="steps">
+        <div class="rv d3"><span class="mono">ШАГ 1</span><b>Нажмите «Хочу»</b><p>Откроется Telegram с готовым сообщением.</p></div>
+        <div class="rv d4"><span class="mono">ШАГ 2</span><b>Договоримся</b><p>Подтвердим наличие и время встречи.</p></div>
+        <div class="rv d5"><span class="mono">ШАГ 3</span><b>Заберите</b><p>Оплата только при получении.</p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2>Кому подарить</h2>
-    <div class="whom">
-      <div><h3>Подростку и студенту</h3><p>Импортный бокс: Feastables, Reese's, Toxic Waste — то, что хочется попробовать самому и показать друзьям.</p></div>
-      <div><h3>Маме, папе и бабушке</h3><p>«Вкус детства»: «Птичье молоко», «Мишка», «Белочка». Повод вспомнить и поговорить за чаем.</p></div>
-      <div><h3>Коллегам и учителям</h3><p>Подойдёт любой набор. Нужно несколько для отдела или класса? Напишите, соберу к нужной дате.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2>Как заказать</h2>
-    <ol class="steps">
-      <li><b>Выберите набор и количество</b><br><span style="color:var(--muted)">и нажмите кнопку: сообщение с заказом уже будет готово</span></li>
-      <li><b>Отправьте его в Telegram</b><br><span style="color:var(--muted)">договоримся о месте и времени самовывоза</span></li>
-      <li><b>Забираете и платите</b><br><span style="color:var(--muted)">набор уже упакован и готов к дарению</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2>Вопросы</h2>
     <div class="faq">
-      <div><h3>Как оплатить?</h3><p>При получении, без предоплаты. Сначала видите набор, потом платите.</p></div>
-      <div><h3>Как забрать?</h3><p>Самовывоз. Место и удобное время согласуем в Telegram.</p></div>
-      <div><h3>Что за открытка и бирка?</h3><p>К «Вкусу детства» идёт чистая открытка, подписать можно самому. К импортному боксу за 100 ₽ сделаем бирку с надписью «от кого — кому»: отметьте галочку и впишите имена в форме заказа.</p></div>
-      <div><h3>Как связаться?</h3><p>Напишите в Telegram или Max, либо позвоните по номеру <a href="tel:+79958816094" style="font-weight:600;white-space:nowrap">+7 995 881-60-94</a>.</p></div>
-      <div><h3>Есть орехи?</h3><p>Да. Во «Вкусе детства» — в «Белочке», «Грильяже», «Батончике» и «Дарах Сибири». В импортном боксе — в Feastables (миндаль) и Reese's (арахис). Учтите это, если у получателя аллергия.</p></div>
+      <details class="rv d2"><summary>Нужна ли предоплата?</summary><p>Нет. Платите при получении, наличными или переводом.</p></details>
+      <details class="rv d3"><summary>Где и когда забрать?</summary><p class="js-pickup">Самовывоз. Место и удобное время согласуем в чате сразу после заказа.</p></details>
+      <details class="rv d4"><summary>Можно подписать подарок?</summary><p>К импортному боксу за 100 ₽ подпишем бирку «от кого — кому». К «Вкусу детства» идёт открытка.</p></details>
+      <details class="rv d5"><summary>Несколько наборов, для класса или коллег?</summary><p>Да, укажите количество в форме или напишите в чат — обсудим.</p></details>
+      <details class="rv d6"><summary>Есть орехи?</summary><p>Да: миндаль и арахис в импортном боксе, конфеты с орехами во «Вкусе детства». Есть аллергия — напишите, подскажем.</p></details>
+      <details class="rv d7"><summary>Как связаться?</summary><p>Telegram, Max или <a href="tel:+79958816094" style="font-weight:800;white-space:nowrap">+7 995 881-60-94</a>.</p></details>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <div class="cta" id="order">
-    <div class="bow" aria-hidden="true">🎀</div>
-    <h2>Оформить заказ</h2>
-    <p id="cta-price">«Вкус детства»: <s style="opacity:.7">699 ₽</s> 549 ₽ · скидка закончится через <span class="cd-inline" id="cd-inline"></span> · оплата при получении</p>
-
+<!-- 8. Заказ -->
+<section class="screen tall" id="order" data-sticky="none">
+  <div class="glow" style="background:#ffcf4a;right:-30vmax;top:-30vmax;opacity:.16"></div>
+  <div class="inner">
+    <span class="num rv">07 · заказ</span>
+    <h2 class="rv d1">Оформить <em>заказ</em></h2>
+    <p class="lead rv d2">Выберите набор и количество — сообщение соберётся само, останется нажать «Отправить».</p>
     <div class="order">
-      <div>
-        <label>Какой набор?</label>
+      <div class="panel rv d2">
+        <label class="l">Какой набор?</label>
         <div class="pick">
-          <label><input type="radio" name="product" value="import"> Импортный бокс <small id="pick-import-price">1 933 ₽</small></label>
-          <label><input type="radio" name="product" value="soviet" checked> «Вкус детства» <small id="pick-soviet-price">549 ₽</small></label>
+          <label><input type="radio" name="product" value="import"> 🔥 Импортный бокс <small id="pick-import-price">1 933 ₽</small></label>
+          <label><input type="radio" name="product" value="soviet" checked> ❤️ «Вкус детства» <small id="pick-soviet-price">699 ₽</small></label>
         </div>
         <label class="tagopt" id="tag-opt" style="display:none"><input type="checkbox" class="tag-check"> <span>Бирка «от кого — кому» — +100 ₽ за набор<small>Подпишем от руки</small></span></label>
         <div class="tagfields" id="tag-fields" hidden>
           <input type="text" id="tag-from" placeholder="От кого" maxlength="40" aria-label="От кого">
           <input type="text" id="tag-to" placeholder="Кому" maxlength="40" aria-label="Кому">
         </div>
-        <label>Сколько наборов?</label>
+        <label class="l">Сколько наборов?</label>
         <div class="qty">
           <button type="button" id="minus" aria-label="Меньше">−</button>
           <output id="qty">1</output>
           <button type="button" id="plus" aria-label="Больше">+</button>
         </div>
-        <div class="total" id="total">549 ₽</div>
-        <div class="hint">оплата при получении</div>
+        <div class="total" id="total">699 ₽</div>
+        <div class="hint">оплата при получении, без предоплаты</div>
       </div>
-
-      <div>
-        <label>Ваше сообщение</label>
+      <div class="panel rv d3">
+        <label class="l">Ваше сообщение</label>
         <div class="preview" id="preview"></div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="btn" id="send" href="#" target="_blank" rel="noopener" style="background:#fff;color:#a51f1f">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.3 9.6 19c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.7c.3-1.1-.4-1.6-1.1-1.3L3.7 10.1c-1.1.4-1.1 1-.2 1.3l4.1 1.3 9.5-6c.4-.3.9-.1.6.2z"/></svg>
-          Отправить в Telegram
-        </a>
-        <a class="btn" id="sendmax" href="https://max.ru/u/f9LHodD0cOLPLIL7gkaTP2VHgNMsy9kvUQprVbc7O1bL9GGXm7Wjkypb_TQ" target="_blank" rel="noopener" style="background:#fff;color:#a51f1f">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.9 3 11.7c0 2 .7 3.8 1.9 5.3L4 21l4.2-1.5c1.1.4 2.4.6 3.8.6 5 0 9-3.9 9-8.7S17 3 12 3z"/></svg>
-          Написать в Max
-        </a>
+        <div class="send">
+          <a class="btn btn-gold" id="send" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.3 9.6 19c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.7c.3-1.1-.4-1.6-1.1-1.3L3.7 10.1c-1.1.4-1.1 1-.2 1.3l4.1 1.3 9.5-6c.4-.3.9-.1.6.2z"/></svg>
+            Отправить в Telegram
+          </a>
+          <a class="btn btn-white" id="sendmax" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.9 3 11.7c0 2 .7 3.8 1.9 5.3L4 21l4.2-1.5c1.1.4 2.4.6 3.8.6 5 0 9-3.9 9-8.7S17 3 12 3z"/></svg>
+            Написать в Max
+          </a>
         </div>
         <div class="copied" id="copied"></div>
-        <div class="hint" style="margin-top:14px">Или позвоните: <a href="tel:+79958816094" style="color:#fff;font-weight:600;white-space:nowrap">+7 995 881-60-94</a></div>
+        <div class="hint" style="margin-top:8px">Или позвоните: <a href="tel:+79958816094" style="color:var(--text);font-weight:800;white-space:nowrap">+7 995 881-60-94</a></div>
       </div>
     </div>
+    <footer>🍬 <b>Кулёк</b> — новогодние сладкие подарки. Самовывоз, оплата при получении. Telegram: <a href="#" id="foot-tg">@Fedor_Zhurkin</a> · <a href="tel:+79958816094">+7 995 881-60-94</a></footer>
   </div>
-</div>
+</section>
 
-<footer>
-  <div class="drift" aria-hidden="true">
-    <svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 44 V26 C90 8 180 30 300 16 S500 0 620 18 S820 36 940 16 S1120 6 1200 22 V44 Z" fill="#f4f8ff"/></svg>
-  </div>
-  <div class="ground">С наступающим Новым годом! 🎄<small>Подарочные наборы сладостей: импортный бокс и «Вкус детства»</small></div>
-</footer>
-
-<div class="sticky">
-  <a class="btn" href="#order" id="sticky-btn">Выбрать подарок</a>
+<div class="sticky hide" id="sticky">
+  <div class="info"><b id="st-name">Импортный бокс</b><span id="st-price">1 933 ₽</span><s id="st-old">2 500 ₽</s></div>
+  <a class="btn btn-gold buy-now" id="st-btn" data-buy="import" href="#order" target="_blank" rel="noopener">Хочу →</a>
 </div>
 
 <script>
+(function () {
   // ▼▼▼ НАСТРОЙКИ ▼▼▼
   var TG_USERNAME = "Fedor_Zhurkin"; // ник в Telegram без @
-  var MAX_URL = "https://max.ru/u/f9LHodD0cOLPLIL7gkaTP2VHgNMsy9kvUQprVbc7O1bL9GGXm7Wjkypb_TQ"; // профиль в Max
-  var SALE_PRICE = 549;              // цена со скидкой, ₽
-  var FULL_PRICE = 699;              // обычная цена, ₽
-  var SALE_END = new Date("2026-12-04T00:00:00+03:00"); // скидка действует до конца 3 декабря по Москве
-  var PRICE = Date.now() < SALE_END.getTime() ? SALE_PRICE : FULL_PRICE;
-  var MAX_QTY = 10;                  // сколько наборов в наличии
-  var IMPORT_PRICE = 1933;           // цена импортного бокса, ₽
-  var TAG_PRICE = 100;               // бирка «от кого — кому» к импортному боксу, ₽ за набор
+  var MAX_URL = "https://max.ru/u/f9LHodD0cOLPLIL7gkaTP2VHgNMsy9kvUQprVbc7O1bL9GGXm7Wjkypb_TQ";
+  var PRICE = { import: 1933, soviet: 699 }; // цены, ₽
+  var OZON_PRICE = 2500;   // сколько стоит собрать импортный бокс по отдельности на Озоне, ₽
+  var TAG_PRICE = 100;     // бирка «от кого — кому», ₽ за набор
+  var MAX_QTY = 10;
+  var ORDER_BY = "25 декабря";  // до какой даты принимаем заказы к празднику
+  var STOCK = null;        // сколько наборов осталось (реальное число); null — не показывать
+  var PICKUP = "";         // где самовывоз, например «м. Площадь Ленина, по вечерам»; пусто — «согласуем в чате»
   // ▲▲▲
 
-  var qty = 1;
-  var product = "soviet";
-  var withTag = false;
-  var tagChecks = document.querySelectorAll(".tag-check");
-  var tagFromEl = document.getElementById("tag-from");
-  var tagToEl = document.getElementById("tag-to");
-  var qtyEl = document.getElementById("qty");
-  var totalEl = document.getElementById("total");
-  var previewEl = document.getElementById("preview");
-  var sendEl = document.getElementById("send");
-  var copiedEl = document.getElementById("copied");
-
+  var NAMES = { import: "Импортный бокс", soviet: "«Вкус детства»", both: "Оба набора" };
+  function $(id) { return document.getElementById(id); }
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function rub(n) { return n.toLocaleString("ru-RU") + " ₽"; }
-  function plural(n) {
+  function setText(sel, t) { all(sel).forEach(function (el) { el.textContent = t; }); }
+  function plural(n, f) {
     var m10 = n % 10, m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return "набор";
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "набора";
-    return "наборов";
+    if (m10 === 1 && m100 !== 11) return f[0];
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return f[1];
+    return f[2];
+  }
+  function tgLink(msg) { return "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(msg); }
+  function copy(msg, note) {
+    try { navigator.clipboard.writeText(msg).then(function () { if (note) $("copied").textContent = note; }, function () {}); } catch (e) {}
   }
 
-  function currentPrice() {
-    if (product !== "import") return PRICE;
-    return IMPORT_PRICE ? IMPORT_PRICE + (withTag ? TAG_PRICE : 0) : null;
-  }
+  setText(".js-price-import", rub(PRICE.import));
+  setText(".js-price-soviet", rub(PRICE.soviet));
+  setText(".js-ozon", rub(OZON_PRICE));
+  setText(".js-save", rub(OZON_PRICE - PRICE.import));
+  setText(".js-tag", rub(TAG_PRICE));
+  setText(".js-bundle", rub(PRICE.import + PRICE.soviet));
+  setText(".order-by", ORDER_BY);
+  if (PICKUP) setText(".js-pickup", "Самовывоз: " + PICKUP + ". Точное время согласуем в чате.");
+  if (STOCK) all(".js-stock").forEach(function (el) { el.hidden = false; el.textContent = "Осталось " + STOCK + " " + plural(STOCK, ["набор", "набора", "наборов"]) + " в этой партии"; });
+  $("foot-tg").href = "https://t.me/" + TG_USERNAME;
+  $("sendmax").href = MAX_URL;
 
+  // Покупка в один клик
+  var state = { product: "soviet", qty: 1, tag: false };
+  function quickMsg(kind) {
+    if (kind === "both") return "Здравствуйте! Хочу оба набора: импортный бокс (" + rub(PRICE.import) + ") и «Вкус детства» (" + rub(PRICE.soviet) + "). Когда и где можно забрать?";
+    var tag = kind === "import" && state.tag ? " с биркой «от кого — кому» (+" + rub(TAG_PRICE) + ")" : "";
+    return "Здравствуйте! Хочу " + (kind === "import" ? "импортный бокс за " + rub(PRICE.import) : "«Вкус детства» за " + rub(PRICE.soviet)) + tag + ". Когда и где можно забрать?";
+  }
+  function refreshBuyLinks() { all(".buy-now").forEach(function (a) { a.href = tgLink(quickMsg(a.getAttribute("data-buy"))); }); }
+
+  // Форма заказа
+  var tagChecks = all(".tag-check");
+  function unit() { return PRICE[state.product] + (state.product === "import" && state.tag ? TAG_PRICE : 0); }
   function buildMessage() {
-    var p = currentPrice();
-    var name = product === "import" ? "импортный бокс" + (withTag ? " с биркой «от кого — кому»" : "") : "«Вкус детства» (500 г)";
-    var lines = ["Здравствуйте! Хочу заказать " + name + ":"];
-    if (p) lines.push(qty + " " + plural(qty) + " × " + rub(p) + " = " + rub(qty * p));
-    else lines.push(qty + " " + plural(qty) + ". Подскажите, пожалуйста, цену.");
-    if (product === "import" && withTag) {
-      var f = tagFromEl.value.trim(), t = tagToEl.value.trim();
-      lines.push("Бирка: от кого — " + (f || "…") + ", кому — " + (t || "…"));
-    }
+    var name = state.product === "import" ? "импортный бокс" + (state.tag ? " с биркой «от кого — кому»" : "") : "«Вкус детства» (500 г)";
+    var lines = ["Здравствуйте! Хочу заказать " + name + ":",
+      state.qty + " " + plural(state.qty, ["набор", "набора", "наборов"]) + " × " + rub(unit()) + " = " + rub(state.qty * unit())];
+    if (state.product === "import" && state.tag) lines.push("Бирка: от кого — " + ($("tag-from").value.trim() || "…") + ", кому — " + ($("tag-to").value.trim() || "…"));
     lines.push("Самовывоз, оплата при получении.", "Когда и где можно забрать?");
     return lines.join("\n");
   }
-
+  var stickyKind = "import";
+  function paintSticky() {
+    var k = stickyKind === "current" ? state.product : stickyKind;
+    $("st-name").textContent = NAMES[k];
+    $("st-price").textContent = k === "both" ? rub(PRICE.import + PRICE.soviet) : rub(PRICE[k] + (k === "import" && state.tag ? TAG_PRICE : 0));
+    $("st-old").textContent = k === "import" ? rub(OZON_PRICE) : "";
+    $("st-btn").setAttribute("data-buy", k);
+    $("st-btn").href = tgLink(quickMsg(k));
+  }
   function update() {
-    qtyEl.textContent = qty;
-    var p = currentPrice();
-    totalEl.textContent = p ? rub(qty * p) : "цену подскажу в чате";
-    document.getElementById("pick-soviet-price").textContent = rub(PRICE);
-    if (IMPORT_PRICE) {
-      document.getElementById("pick-import-price").textContent = rub(IMPORT_PRICE) + (withTag ? " + бирка " + rub(TAG_PRICE) : "");
-      document.getElementById("import-hero-price").textContent = rub(IMPORT_PRICE);
-    }
-    var isImp = product === "import";
-    document.getElementById("tag-opt").style.display = isImp ? "" : "none";
-    document.getElementById("tag-fields").hidden = !(isImp && withTag);
-    for (var k = 0; k < tagChecks.length; k++) tagChecks[k].checked = withTag;
-    var msg = buildMessage();
-    previewEl.textContent = msg;
-    sendEl.href = "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(msg);
-  }
-
-  document.getElementById("minus").onclick = function () { if (qty > 1) { qty--; update(); } };
-  document.getElementById("plus").onclick = function () { if (qty < MAX_QTY) { qty++; update(); } };
-
-  // Текст копируется в буфер на случай, если Telegram не подставит его сам
-  sendEl.addEventListener("click", function () {
-    var msg = buildMessage();
-    try {
-      navigator.clipboard.writeText(msg).then(function () {
-        copiedEl.textContent = "Текст заказа скопирован. Если в Telegram поле пустое, просто вставьте его.";
-      }, function () {});
-    } catch (e) {}
-  });
-
-  // Max не подставляет текст сам: копируем сообщение, его нужно вставить в чат
-  var sendMaxEl = document.getElementById("sendmax");
-  sendMaxEl.href = MAX_URL;
-  sendMaxEl.addEventListener("click", function () {
-    var msg = buildMessage();
-    try {
-      navigator.clipboard.writeText(msg).then(function () {
-        copiedEl.textContent = "Текст заказа скопирован. Откройте чат в Max и вставьте его.";
-      }, function () {});
-    } catch (e) {}
-  });
-
-  // Выбор набора: радиокнопки в форме и кнопки «Заказать» в разделах
-  function setProduct(v) {
-    product = v;
-    var r = document.querySelector('input[name="product"][value="' + v + '"]');
+    $("qty").textContent = state.qty;
+    $("total").textContent = rub(state.qty * unit());
+    $("pick-import-price").textContent = rub(PRICE.import) + (state.tag ? " + бирка" : "");
+    $("pick-soviet-price").textContent = rub(PRICE.soviet);
+    var isImp = state.product === "import";
+    $("tag-opt").style.display = isImp ? "" : "none";
+    $("tag-fields").hidden = !(isImp && state.tag);
+    tagChecks.forEach(function (c) { c.checked = state.tag; });
+    var r = document.querySelector('input[name="product"][value="' + state.product + '"]');
     if (r) r.checked = true;
-    update();
+    var msg = buildMessage();
+    $("preview").textContent = msg;
+    $("send").href = tgLink(msg);
+    refreshBuyLinks();
+    paintSticky();
   }
-  var radios = document.querySelectorAll('input[name="product"]');
-  for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", function () { setProduct(this.value); });
-  var orderBtns = document.querySelectorAll("[data-product]");
-  for (var j = 0; j < orderBtns.length; j++) orderBtns[j].addEventListener("click", function () { setProduct(this.getAttribute("data-product")); });
-  // Бирка «от кого — кому»: галочка в разделе бокса и в форме связаны
-  for (var k = 0; k < tagChecks.length; k++) tagChecks[k].addEventListener("change", function () {
-    withTag = this.checked;
-    if (withTag) product = "import", document.querySelector('input[name="product"][value="import"]').checked = true;
-    update();
-  });
-  tagFromEl.addEventListener("input", update);
-  tagToEl.addEventListener("input", update);
+  function setProduct(v) { state.product = v; update(); }
 
+  $("minus").onclick = function () { if (state.qty > 1) { state.qty--; update(); } };
+  $("plus").onclick = function () { if (state.qty < MAX_QTY) { state.qty++; update(); } };
+  all('input[name="product"]').forEach(function (r) { r.addEventListener("change", function () { setProduct(this.value); }); });
+  all("[data-product]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setProduct(this.getAttribute("data-product"));
+      if (this.tagName === "BUTTON") $("order").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  tagChecks.forEach(function (c) { c.addEventListener("change", function () { state.tag = this.checked; if (state.tag) state.product = "import"; update(); }); });
+  $("tag-from").addEventListener("input", update);
+  $("tag-to").addEventListener("input", update);
+  $("send").addEventListener("click", function () { copy(buildMessage(), "Текст заказа скопирован. Если в Telegram поле пустое — просто вставьте его."); });
+  $("sendmax").addEventListener("click", function () { copy(buildMessage(), "Текст заказа скопирован. Откройте чат в Max и вставьте его."); });
+  all(".buy-now").forEach(function (a) {
+    a.addEventListener("click", function () { var k = this.getAttribute("data-buy"); if (k !== "both") state.product = k; copy(quickMsg(k)); });
+  });
+  $("import-tg").href = tgLink("Здравствуйте! У меня вопрос про импортный бокс за " + rub(PRICE.import) + ".");
   update();
 
-  // Импортный бокс: готовое сообщение с вопросом о цене
-  var importMsg = "Здравствуйте! Интересует импортный бокс за 1 933 ₽ (Feastables, Reese's, Fanta, Haribo и др.). Когда можно забрать?";
-  document.getElementById("import-tg").href = "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(importMsg);
+  // Экраны: появление, точки справа, липкая панель
+  var screens = all(".screen"), rail = $("rail");
+  screens.forEach(function (s, i) {
+    var a = document.createElement("a"); a.href = "#" + s.id; a.setAttribute("aria-label", "Экран " + (i + 1)); rail.appendChild(a);
+  });
+  var savedCounted = false;
+  function countSave() {
+    if (savedCounted) return; savedCounted = true;
+    var target = OZON_PRICE - PRICE.import, t0 = null, el = $("save-count");
+    function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1100); el.textContent = rub(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+    setTimeout(function () { el.textContent = rub(target); }, 1600);
+  }
+  function activate(s) {
+    var i = screens.indexOf(s);
+    for (var j = 0; j < rail.children.length; j++) rail.children[j].classList.toggle("on", j === i);
+    var k = s.getAttribute("data-sticky");
+    if (k === "none") $("sticky").classList.add("hide");
+    else { stickyKind = k; paintSticky(); $("sticky").classList.remove("hide"); }
+    if (s.id === "cheaper") countSave();
+  }
+  if ("IntersectionObserver" in window) {
+    var ioIn = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); }); }, { threshold: 0.18 });
+    var ioAct = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) activate(e.target); }); }, { rootMargin: "-45% 0px -45% 0px" });
+    screens.forEach(function (s) { ioIn.observe(s); ioAct.observe(s); });
+  } else { screens.forEach(function (s) { s.classList.add("in"); }); countSave(); }
+
+  // Отсчёт до Нового года (по Москве)
+  (function () {
+    var NY = new Date("2027-01-01T00:00:00+03:00");
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var left = Math.max(0, Math.floor((NY.getTime() - Date.now()) / 1000));
+      var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+      $("t-d").textContent = d; $("t-dw").textContent = plural(d, ["день", "дня", "дней"]);
+      $("t-h").textContent = pad(h); $("t-m").textContent = pad(m); $("t-s").textContent = pad(s);
+      $("ny-left").textContent = d + " " + plural(d, ["день", "дня", "дней"]) + " " + pad(h) + ":" + pad(m) + ":" + pad(s);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  // Галереи-листалки
+  all(".gallery").forEach(function (g) {
+    var track = g.querySelector(".g-track"), slides = track.children, dots = g.querySelector(".g-dots");
+    var prev = g.querySelector(".g-prev"), next = g.querySelector(".g-next"), hint = g.querySelector(".swipe-hint");
+    for (var i = 0; i < slides.length; i++) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Фото " + (i + 1));
+      (function (n) { b.onclick = function () { go(n); }; })(i); dots.appendChild(b);
+    }
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) { track.scrollTo({ left: i * track.clientWidth }); }
+    function paint() {
+      var k = idx();
+      for (var j = 0; j < dots.children.length; j++) dots.children[j].classList.toggle("on", j === k);
+      prev.disabled = k <= 0; next.disabled = k >= slides.length - 1;
+      if (k > 0 && hint) hint.style.opacity = 0;
+    }
+    prev.onclick = function () { go(idx() - 1); }; next.onclick = function () { go(idx() + 1); };
+    var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(paint, 60); });
+    paint();
+  });
+
+  // Снег
+  (function () {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c = $("snow"), x = c.getContext("2d"), flakes = [], W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener("resize", size);
+    for (var i = 0; i < 70; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6, s: Math.random() * .5 + .25, w: Math.random() * 6.28 });
+    (function loop() {
+      x.clearRect(0, 0, W, H); x.fillStyle = "rgba(255,255,255,.55)";
+      flakes.forEach(function (f) { f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .3; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); });
+      requestAnimationFrame(loop);
+    })();
+  })();
 
   // Цели Яндекс Метрики
   (function () {
@@ -685,11 +718,9 @@
       done[name] = true;
       try { ym(114789849, "reachGoal", name); } catch (e) {}
     }
-    function on(sel, ev, fn) {
-      var els = document.querySelectorAll(sel);
-      for (var i = 0; i < els.length; i++) els[i].addEventListener(ev, fn);
-    }
+    function on(sel, ev, fn) { all(sel).forEach(function (el) { el.addEventListener(ev, fn); }); }
     on("#send", "click", function () { goal("order_tg"); });
+    on(".buy-now", "click", function () { goal("order_tg"); var k = this.getAttribute("data-buy"); if (k !== "both") goal("choose_" + k); });
     on("#sendmax", "click", function () { goal("order_max"); });
     on("#import-tg", "click", function () { goal("ask_tg"); });
     on('a[href^="tel:"]', "click", function () { goal("call"); });
@@ -702,134 +733,10 @@
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { goal(map[e.target.id], true); io.unobserve(e.target); } });
       }, { threshold: 0.35 });
-      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      Object.keys(map).forEach(function (id) { var el = $(id); if (el) io.observe(el); });
     }
   })();
-
-  // Таймер скидки. Когда время выходит, страница сама возвращает обычную цену.
-  (function () {
-    function pad(n) { return (n < 10 ? "0" : "") + n; }
-    function dayWord(n) {
-      var m10 = n % 10, m100 = n % 100;
-      if (m10 === 1 && m100 !== 11) return "день";
-      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "дня";
-      return "дней";
-    }
-    function endSale() {
-      PRICE = FULL_PRICE;
-      var hide = ["deal", "old-price"];
-      for (var i = 0; i < hide.length; i++) { var el = document.getElementById(hide[i]); if (el) el.style.display = "none"; }
-      document.getElementById("hero-price").textContent = rub(FULL_PRICE);
-      document.getElementById("cta-price").textContent = "«Вкус детства»: " + rub(FULL_PRICE) + " · оплата при получении";
-      document.getElementById("parents-btn").textContent = "Заказать за " + rub(FULL_PRICE);
-      update();
-    }
-    function tick() {
-      var left = Math.floor((SALE_END.getTime() - Date.now()) / 1000);
-      if (left <= 0) { endSale(); return false; }
-      var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600),
-          m = Math.floor(left % 3600 / 60), s = left % 60;
-      document.getElementById("t-d").textContent = d;
-      document.getElementById("t-d").nextElementSibling.textContent = dayWord(d);
-      document.getElementById("t-h").textContent = pad(h);
-      document.getElementById("t-m").textContent = pad(m);
-      document.getElementById("t-s").textContent = pad(s);
-      document.getElementById("cd-inline").textContent =
-        (d > 0 ? d + " " + dayWord(d) + " " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
-      return true;
-    }
-    if (tick()) {
-      var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
-    }
-  })();
-</script>
-
-<canvas id="snow" aria-hidden="true"></canvas>
-<script>
-  // Гирлянда: провод-дуги и лампочки по ширине экрана
-  (function () {
-    var g = document.getElementById("garland");
-    var colors = ["#ff5a4e", "#ffd34e", "#5ee07a", "#5ab8ff", "#ff7ad9"];
-    function build() {
-      var w = g.clientWidth, step = 56, n = Math.ceil(w / step) + 1, sag = 14, html = "";
-      var path = "M0 6";
-      for (var i = 0; i < n; i++) {
-        var x0 = i * step, x1 = x0 + step;
-        path += " Q" + (x0 + step / 2) + " " + (6 + sag * 2) + " " + x1 + " 6";
-        var c = colors[i % colors.length];
-        html += '<span class="bulb" style="left:' + (x0 + step / 2) + 'px;top:' + (6 + sag) + 'px;color:' + c +
-                ';animation-delay:' + ((i % 5) * 0.35) + 's"></span>';
-      }
-      g.innerHTML = '<svg viewBox="0 0 ' + w + ' 46" preserveAspectRatio="none"><path d="' + path +
-                    '" fill="none" stroke="#2c2c2c" stroke-width="2"/></svg>' + html;
-    }
-    build();
-    var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 150); });
-  })();
-
-  // Галереи: свайп, стрелки, точки
-  (function () {
-    var gs = document.querySelectorAll(".gallery");
-    for (var k = 0; k < gs.length; k++) (function (g) {
-      var track = g.querySelector(".g-track"), n = track.children.length;
-      var prev = g.querySelector(".g-prev"), next = g.querySelector(".g-next"), dotsEl = g.querySelector(".g-dots");
-      var dots = [];
-      for (var i = 0; i < n; i++) (function (i) {
-        var b = document.createElement("button");
-        b.type = "button"; b.setAttribute("aria-label", "Фото " + (i + 1) + " из " + n);
-        b.onclick = function () { go(i); };
-        dotsEl.appendChild(b); dots.push(b);
-      })(i);
-      function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
-      function go(i) { track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth }); }
-      function paint() {
-        var c = idx();
-        for (var i = 0; i < n; i++) dots[i].className = i === c ? "on" : "";
-        prev.disabled = c === 0; next.disabled = c === n - 1;
-      }
-      prev.onclick = function () { go(idx() - 1); };
-      next.onclick = function () { go(idx() + 1); };
-      var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(paint, 60); });
-      paint();
-    })(gs[k]);
-  })();
-
-  // Снег
-  (function () {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var cv = document.getElementById("snow"), ctx = cv.getContext("2d");
-    var W, H, dpr, flakes = [];
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var target = Math.min(110, Math.round(W / 11));
-      while (flakes.length < target) flakes.push(make(true));
-      flakes.length = target;
-    }
-    function make(anyY) {
-      return { x: Math.random() * W, y: anyY ? Math.random() * H : -10,
-               r: 1.2 + Math.random() * 2.6, vy: 0.35 + Math.random() * 0.9,
-               sway: Math.random() * Math.PI * 2, sw: 0.004 + Math.random() * 0.01 };
-    }
-    function tick() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(255,255,255,.92)";
-      ctx.strokeStyle = "rgba(110,140,185,.45)";
-      ctx.lineWidth = 0.8;
-      for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        f.y += f.vy; f.sway += f.sw; f.x += Math.sin(f.sway) * 0.5;
-        if (f.y > H + 10) flakes[i] = f = make(false);
-        if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      }
-      requestAnimationFrame(tick);
-    }
-    window.addEventListener("resize", resize);
-    resize(); tick();
-  })();
+})();
 </script>
 </body>
 </html>
