@@ -9,7 +9,7 @@
 <!-- Превью ссылки в Telegram/VK -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Кулёк — сладкие подарки на Новый год">
-<meta property="og:description" content="Импортный бокс с MrBeast, Toxic Waste и Fanta Scream — 1 933 ₽ вместо 2 500 ₽ на Озоне. Советские конфеты для родителей — 699 ₽. Уже упаковано, оплата при получении.">
+<meta property="og:description" content="Импортный бокс с MrBeast, Toxic Waste и Fanta Scream — 1 933 ₽ вместо 2 500 ₽ на Озоне. Советские конфеты для родителей — 499 ₽ вместо 699 ₽. Уже упаковано, оплата при получении.">
 <meta property="og:image" content="https://kulek.shop/og.jpg">
 <meta property="og:url" content="https://kulek.shop/">
 <meta name="twitter:card" content="summary_large_image">
@@ -294,7 +294,7 @@
     <p class="lead rv d2">Готовые боксы: хиты из TikTok — молодёжи, советская классика — родителям. Уже упаковано. Листай ↓</p>
     <div class="peek rv d3">
       <a href="#import"><img src="img/hero-import.jpg" alt="Импортный бокс" width="1200" height="900"><span>Импортный · <b class="js-price-import">1 933 ₽</b></span></a>
-      <a href="#parents"><img src="img/hero-parents.jpg" alt="«Вкус детства»" width="1200" height="900"><span>Родителям · <b class="js-price-soviet">699 ₽</b></span></a>
+      <a href="#parents"><img src="img/hero-parents.jpg" alt="«Вкус детства»" width="1200" height="900"><span>Родителям · <s class="js-soviet-old" style="opacity:.6;font-weight:600">699 ₽</s> <b class="js-price-soviet">499 ₽</b></span></a>
     </div>
     <div class="countdown rv d4">до Нового года <b id="ny-left">…</b> · заказы до <b class="order-by">25 декабря</b></div>
   </div>
@@ -408,7 +408,8 @@
       <h2 class="rv d1">«Вкус <em>детства</em>»</h2>
       <p class="lead rv d2">Те самые советские конфеты, которые мама и папа помнят с детства. Крафт-коробка с лентой и открыткой, 500 г.</p>
       <div class="info tags rv d3"><span class="tag">Птичье молоко</span><span class="tag">Мишка косолапый</span><span class="tag">Белочка</span><span class="tag">Грильяж</span><span class="tag">+9 видов</span></div>
-      <div class="pricebox rv d3"><span class="price js-price-soviet">699 ₽</span><span class="note">13 видов · 31 конфета · 500 г</span></div>
+      <div class="pricebox rv d3"><span class="price js-price-soviet">499 ₽</span><span class="old js-soviet-old">699 ₽</span><span class="save">−<span class="js-soviet-save">200 ₽</span></span></div>
+      <div class="note rv d3" style="margin-top:8px">13 видов · 31 конфета · 500 г</div>
       <div class="stock js-stock" hidden></div>
       <div class="acts rv d4">
         <a class="btn btn-gold buy-now" data-buy="soviet" href="#order" target="_blank" rel="noopener">Хочу набор →</a>
@@ -482,7 +483,7 @@
         <label class="l">Какой набор?</label>
         <div class="pick">
           <label><input type="radio" name="product" value="import"> 🔥 Импортный бокс <small id="pick-import-price">1 933 ₽</small></label>
-          <label><input type="radio" name="product" value="soviet" checked> ❤️ «Вкус детства» <small id="pick-soviet-price">699 ₽</small></label>
+          <label><input type="radio" name="product" value="soviet" checked> ❤️ «Вкус детства» <small id="pick-soviet-price">499 ₽</small></label>
         </div>
         <label class="tagopt" id="tag-opt" style="display:none"><input type="checkbox" class="tag-check"> <span>Бирка «от кого — кому» — +100 ₽ за набор<small>Подпишем от руки</small></span></label>
         <div class="tagfields" id="tag-fields" hidden>
@@ -495,7 +496,7 @@
           <output id="qty">1</output>
           <button type="button" id="plus" aria-label="Больше">+</button>
         </div>
-        <div class="total" id="total">699 ₽</div>
+        <div class="total" id="total">499 ₽</div>
         <div class="hint">оплата при получении, без предоплаты</div>
       </div>
       <div class="panel rv d3">
@@ -529,7 +530,8 @@
   // ▼▼▼ НАСТРОЙКИ ▼▼▼
   var TG_USERNAME = "Fedor_Zhurkin"; // ник в Telegram без @
   var MAX_URL = "https://max.ru/u/f9LHodD0cOLPLIL7gkaTP2VHgNMsy9kvUQprVbc7O1bL9GGXm7Wjkypb_TQ";
-  var PRICE = { import: 1933, soviet: 699 }; // цены, ₽
+  var PRICE = { import: 1933, soviet: 499 }; // цены, ₽
+  var SOVIET_OLD = 699;    // старая цена «Вкуса детства» (зачёркнутая), ₽; null — не показывать скидку
   var OZON_PRICE = 2500;   // сколько стоит собрать импортный бокс по отдельности на Озоне, ₽
   var TAG_PRICE = 100;     // бирка «от кого — кому», ₽ за набор
   var MAX_QTY = 10;
@@ -556,6 +558,8 @@
 
   setText(".js-price-import", rub(PRICE.import));
   setText(".js-price-soviet", rub(PRICE.soviet));
+  if (SOVIET_OLD) { setText(".js-soviet-old", rub(SOVIET_OLD)); setText(".js-soviet-save", rub(SOVIET_OLD - PRICE.soviet)); }
+  else all(".js-soviet-old, .js-soviet-save").forEach(function (el) { (el.closest(".save") || el).hidden = true; });
   setText(".js-ozon", rub(OZON_PRICE));
   setText(".js-save", rub(OZON_PRICE - PRICE.import));
   setText(".js-tag", rub(TAG_PRICE));
@@ -591,7 +595,7 @@
     var k = stickyKind === "current" ? state.product : stickyKind;
     $("st-name").textContent = NAMES[k];
     $("st-price").textContent = k === "both" ? rub(PRICE.import + PRICE.soviet) : rub(PRICE[k] + (k === "import" && state.tag ? TAG_PRICE : 0));
-    $("st-old").textContent = k === "import" ? rub(OZON_PRICE) : "";
+    $("st-old").textContent = k === "import" ? rub(OZON_PRICE) : (k === "soviet" && SOVIET_OLD ? rub(SOVIET_OLD) : "");
     $("st-btn").setAttribute("data-buy", k);
     $("st-btn").href = tgLink(quickMsg(k));
   }
