@@ -14,6 +14,10 @@
 <meta property="og:url" content="https://kulek.shop/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +62,7 @@
   .nav{position:fixed;top:10px;left:10px;right:10px;z-index:60;max-width:1120px;margin:0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;
     padding:0 6px 0 16px;border-radius:18px;background:rgba(20,18,28,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .logo{font:900 22px Montserrat,sans-serif;text-decoration:none;letter-spacing:-.02em}
+  .logo{display:inline-flex;align-items:center;gap:9px}.logo img{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,207,74,.35),0 4px 14px rgba(255,59,79,.25)}
   .nav .btn{padding:10px 16px;font-size:14px;border-radius:13px;box-shadow:none}
 
   /* Кнопки */
@@ -280,7 +285,7 @@
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <nav class="nav">
-  <a class="logo" href="#top">🍬 Кулёк</a>
+  <a class="logo" href="#top"><img src="img/logo.png" alt="" width="36" height="36">Кулёк</a>
   <a class="btn btn-gold" href="#order">Заказать</a>
 </nav>
 <div class="rail" id="rail" aria-hidden="true"></div>

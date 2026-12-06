@@ -6,6 +6,10 @@
 <title>Кулёк — магазин</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +24,7 @@
   .mono{font-family:"JetBrains Mono",monospace}
   .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 14px}
   .head h1{font-size:24px;font-weight:900}
+  .head h1.brand{display:flex;align-items:center;gap:9px}.head h1.brand img{width:34px;height:34px;border-radius:50%;flex:none}
   .pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
   .banner{border-radius:18px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(120deg,rgba(255,207,74,.16),rgba(255,59,79,.16));border:1px solid rgba(255,207,74,.3);font-weight:700;font-size:14px}
@@ -85,7 +90,7 @@
 </head>
 <body>
 <div class="head">
-  <h1>🍬 Кулёк</h1>
+  <h1 class="brand"><img src="../img/logo.png" alt="" width="34" height="34">Кулёк</h1>
   <span class="pill"><i></i>без предоплаты</span>
 </div>
 <div class="banner">🎄 Закажите до <b id="order-by">25 декабря</b> — заберёте до праздника. Оплата при получении.</div>
