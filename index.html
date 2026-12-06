@@ -133,10 +133,10 @@
   /* Что внутри: карточки появляются по очереди */
   .items{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
   .item{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;min-height:128px}
-  .item .e{font-size:34px;line-height:1}
+  .item .pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin:-4px 0 2px}
   .item b{display:block;margin-top:10px;font-size:15.5px;line-height:1.25}
   .item small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
-  .item .lbl{position:absolute;top:12px;right:12px;font:700 10px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#1a1206;border-radius:999px;padding:4px 7px}
+  .item .lbl{position:absolute;top:22px;right:22px;z-index:1;font:700 10px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#1a1206;border-radius:999px;padding:4px 7px}
   .item.total{background:linear-gradient(135deg,rgba(255,207,74,.18),rgba(255,59,79,.16));border-color:rgba(255,207,74,.4);display:flex;flex-direction:column;justify-content:center}
   .item.total b{font:900 26px Montserrat;margin:0}
   .fine{font-size:13.5px;color:var(--muted);margin:16px 0 0}
@@ -233,7 +233,7 @@
     .prod{gap:22px;text-align:left}
     .items{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}
     .item{min-height:0;padding:12px;border-radius:16px}
-    .item .e{font-size:26px}.item b{font-size:14px;margin-top:6px}
+    .item .pic{border-radius:11px}.item b{font-size:14px;margin-top:6px}
     .vs{grid-template-columns:1fr;gap:10px}.arrow{text-align:center;transform:rotate(90deg);font-size:30px}
     .whom{grid-template-columns:1fr 1fr}
     .bundle{grid-template-columns:1fr;text-align:center;justify-items:center}
@@ -348,13 +348,13 @@
     <span class="num rv">02 · что внутри</span>
     <h2 class="rv d1">7 хитов, которые <em>оценят</em></h2>
     <div class="items">
-      <div class="item rv d1"><span class="lbl">хит</span><div class="e">🍫</div><b>Feastables от MrBeast</b><small>шоколад с миндалём</small></div>
-      <div class="item rv d2"><div class="e">🥜</div><b>Reese's</b><small>арахисовая паста в шоколаде</small></div>
-      <div class="item rv d3"><span class="lbl">лимитка</span><div class="e">🥤</div><b>Fanta Scream</b><small>банка из коллаборации</small></div>
-      <div class="item rv d4"><div class="e">🧸</div><b>Haribo «Гарри Поттер»</b><small>мармелад</small></div>
-      <div class="item rv d5"><div class="e">🍭</div><b>Chupa Chups «Очень странные дела»</b><small>5 вкусов</small></div>
-      <div class="item rv d6"><span class="lbl">челлендж</span><div class="e">☢️</div><b>Toxic Waste</b><small>самая кислая конфета</small></div>
-      <div class="item rv d7"><div class="e">🌰</div><b>Nutella</b><small>мини-баночка</small></div>
+      <div class="item rv d1"><span class="lbl">хит</span><img class="pic" src="img/items/feastables.jpg" alt="Шоколад Feastables от MrBeast" width="600" height="600" loading="lazy"><b>Feastables от MrBeast</b><small>шоколад с миндалём</small></div>
+      <div class="item rv d2"><img class="pic" src="img/items/reeses.jpg" alt="Reese's" width="600" height="600" loading="lazy"><b>Reese's</b><small>арахисовая паста в шоколаде</small></div>
+      <div class="item rv d3"><span class="lbl">лимитка</span><img class="pic" src="img/items/fanta.jpg" alt="Fanta Scream" width="600" height="600" loading="lazy"><b>Fanta Scream</b><small>банка из коллаборации</small></div>
+      <div class="item rv d4"><img class="pic" src="img/items/haribo.jpg" alt="Haribo «Гарри Поттер»" width="600" height="600" loading="lazy"><b>Haribo «Гарри Поттер»</b><small>мармелад</small></div>
+      <div class="item rv d5"><img class="pic" src="img/items/chupa.jpg" alt="Chupa Chups «Очень странные дела»" width="600" height="600" loading="lazy"><b>Chupa Chups «Очень странные дела»</b><small>5 вкусов</small></div>
+      <div class="item rv d6"><span class="lbl">челлендж</span><img class="pic" src="img/items/toxic.jpg" alt="Toxic Waste" width="600" height="600" loading="lazy"><b>Toxic Waste</b><small>самая кислая конфета</small></div>
+      <div class="item rv d7"><img class="pic" src="img/items/nutella.jpg" alt="Nutella" width="600" height="600" loading="lazy"><b>Nutella</b><small>мини-баночка</small></div>
       <div class="item total rv d7"><small>всё вместе</small><b class="js-price-import">1 933 ₽</b></div>
     </div>
     <label class="tagopt rv d5"><input type="checkbox" class="tag-check"> <span>Добавить бирку «от кого — кому» — +<span class="js-tag">100 ₽</span><small>Подпишем от руки, имена укажете в сообщении</small></span></label>
