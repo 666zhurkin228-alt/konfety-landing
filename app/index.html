@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Кулёк — магазин</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a12">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0a12;--surface:#15131e;--surface2:#1d1a29;--line:rgba(255,255,255,.09);--text:#f6f2ea;--muted:#a8a199;--gold:#ffcf4a;--red:#ff3b4f;--green:#2fdc72}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Manrope,system-ui,-apple-system,sans-serif}
+  body{padding:14px 14px calc(110px + env(safe-area-inset-bottom))}
+  img{display:block;max-width:100%;height:auto}
+  h1,h2,h3{font-family:Montserrat,sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 14px}
+  .head h1{font-size:24px;font-weight:900}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
+  .banner{border-radius:18px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(120deg,rgba(255,207,74,.16),rgba(255,59,79,.16));border:1px solid rgba(255,207,74,.3);font-weight:700;font-size:14px}
+  .banner b{color:var(--gold)}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:14px}
+  .gal{position:relative}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .track img{flex:0 0 100%;width:100%;aspect-ratio:3/4;max-height:62vh;object-fit:cover;scroll-snap-align:center}
+  .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+  .dots span{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.45);transition:width .2s}
+  .dots span.on{width:20px;background:var(--gold)}
+  .badge{display:flex;gap:6px;margin-bottom:10px}
+  .badge span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-weight:800;font-size:12px}
+  .badge .hot{background:var(--gold);color:#1a1206}
+  .body{padding:16px}
+  .body h2{font-size:24px;font-weight:900}
+  .for{color:var(--muted);margin:4px 0 0}
+  .prices{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:14px 0 0}
+  .price{font:900 34px/1 Montserrat,sans-serif}
+  .old{color:var(--muted);font-weight:700;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+  .save{background:var(--red);color:#fff;font:900 13px Montserrat;padding:5px 9px;border-radius:10px;transform:rotate(-3deg)}
+  details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+  details[open] summary::after{content:"−"}
+  .items{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .items figure{margin:0;text-align:center;font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
+  .items img{border-radius:12px;aspect-ratio:1;object-fit:cover;margin-bottom:4px}
+  .list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:var(--muted)}
+  .list b{color:var(--text)}
+  .tagopt{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:11px 12px;border-radius:14px;border:1px dashed rgba(255,207,74,.55);background:rgba(255,207,74,.07);font-weight:700;cursor:pointer}
+  .tagopt:has(input:checked){border-style:solid;background:rgba(255,207,74,.14)}
+  .tagopt input{accent-color:var(--gold);width:20px;height:20px;margin:0;flex:none}
+  .tagopt small{display:block;color:var(--muted);font-weight:600}
+  .tagfields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .tagfields[hidden]{display:none}
+  .tagfields input{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text)}
+  .buy{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .add{flex:1;border:0;border-radius:14px;padding:15px;font:800 16px Manrope;background:var(--gold);color:#1a1206;cursor:pointer}
+  .stepper{flex:1;display:none;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .stepper button{border:0;background:none;color:var(--text);font:800 24px Manrope;width:54px;height:50px;cursor:pointer}
+  .stepper output{font:900 20px Montserrat}
+  .in-cart .add{display:none}.in-cart .stepper{display:flex}
+
+  .bundle{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:14px}
+  .bundle img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+  .bundle div{flex:1;font-weight:700;line-height:1.3}
+  .bundle small{display:block;color:var(--muted);font-weight:600}
+  .bundle button{border:0;border-radius:12px;padding:11px 13px;font:800 14px Manrope;background:rgba(255,207,74,.15);color:var(--gold);cursor:pointer}
+  .info{color:var(--muted);font-size:13px;text-align:center;margin:6px 0 0}
+  .info a{color:var(--text)}
+
+  /* Своя кнопка «Оформить» — если открыто не в Telegram */
+  .cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;border:0;border-radius:16px;padding:17px;font:800 17px Manrope;
+    background:var(--gold);color:#1a1206;box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:pointer;display:none}
+  .cta.show{display:block}
+  .toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-150%);background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;z-index:10;transition:transform .3s}
+  .toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>🍬 Кулёк</h1>
+  <span class="pill"><i></i>без предоплаты</span>
+</div>
+<div class="banner">🎄 Закажите до <b id="order-by">25 декабря</b> — заберёте до праздника. Оплата при получении.</div>
+
+<div id="list"></div>
+
+<div class="bundle">
+  <img src="../img/hero-import.jpg" alt="" width="1200" height="900"><img src="../img/hero-parents.jpg" alt="" width="1200" height="900" style="margin-left:-30px;transform:rotate(6deg)">
+  <div>Всей семье — оба набора<small id="bundle-sum"></small></div>
+  <button type="button" id="bundle-btn">Добавить оба</button>
+</div>
+
+<p class="info">Самовывоз, время согласуем в чате · <a href="https://kulek.shop" target="_blank">kulek.shop</a></p>
+
+<button class="cta" id="cta" type="button"></button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  // ▼▼▼ НАСТРОЙКИ (держите цены такими же, как на сайте) ▼▼▼
+  var TG_USERNAME = "Fedor_Zhurkin";
+  var ORDER_BY = "25 декабря";
+  var TAG_PRICE = 100;
+  var PRODUCTS = [
+    { id: "import", name: "Импортный бокс", for: "7 хитов из TikTok и от MrBeast — подростку, студенту, другу",
+      price: 1933, old: 2500, oldNote: "на Озоне", badges: ["🔥 Хит", "Для молодёжи"], tag: true,
+      photos: ["import-1-oblozhka", "import-2-sostav", "import-3-vnutri", "import-4-birka", "import-5-upakovka"],
+      items: [["feastables", "Feastables MrBeast"], ["reeses", "Reese's"], ["fanta", "Fanta Scream"], ["haribo", "Haribo"],
+              ["chupa", "Chupa Chups"], ["toxic", "Toxic Waste"], ["nutella", "Nutella"]] },
+    { id: "soviet", name: "«Вкус детства»", for: "13 видов советских конфет, 500 г — маме, папе, бабушке",
+      price: 499, old: 699, oldNote: "", badges: ["❤️ Родителям", "500 г"], tag: false,
+      photos: ["parents-1-oblozhka", "parents-2-sostav", "parents-3-podarok"],
+      list: ["<b>Птичье молоко</b> — 6 шт.", "<b>Мишка косолапый</b>, <b>Белочка</b>, <b>Красный мак</b>", "Грильяж, халва, «Коровка», Бабаевские, трюфель и другие — всего 31 конфета"] }
+  ];
+  // ▲▲▲
+
+  var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData !== undefined ? Telegram.WebApp : null;
+  var inTg = !!(tg && tg.platform && tg.platform !== "unknown");
+  var cart = {}, tag = { on: false, from: "", to: "" };
+  function $(id) { return document.getElementById(id); }
+  function rub(n) { return n.toLocaleString("ru-RU") + " ₽"; }
+  function plural(n, f) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2]; }
+  function haptic(t) { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(t || "light"); } catch (e) {} }
+  function goal(n) { try { ym(114789849, "reachGoal", n); } catch (e) {} }
+  function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 1600); }
+
+  $("order-by").textContent = ORDER_BY;
+  $("bundle-sum").textContent = rub(PRODUCTS[0].price + PRODUCTS[1].price) + " за оба";
+
+  // Карточки
+  var list = $("list");
+  PRODUCTS.forEach(function (p) {
+    var c = document.createElement("article"); c.className = "card"; c.id = "p-" + p.id;
+    var html = '<div class="gal"><div class="track">' + p.photos.map(function (f, i) {
+      return '<img src="../img/' + f + '.jpg" alt="' + p.name + '" width="900" height="1200"' + (i ? ' loading="lazy"' : "") + ">"; }).join("") +
+      '</div><div class="dots">' + p.photos.map(function () { return "<span></span>"; }).join("") + "</div></div>" +
+      '<div class="body"><div class="badge">' + p.badges.map(function (b, i) { return '<span class="' + (i ? "" : "hot") + '">' + b + "</span>"; }).join("") + '</div><h2>' + p.name + '</h2><p class="for">' + p.for + "</p>" +
+      '<div class="prices"><span class="price">' + rub(p.price) + "</span>" +
+      (p.old ? '<span class="old">' + rub(p.old) + "</span>" + (p.oldNote ? '<span class="mono" style="font-size:11px;color:var(--muted)">' + p.oldNote + "</span>" : "") +
+        '<span class="save">−' + rub(p.old - p.price) + "</span>" : "") + "</div>" +
+      "<details><summary>Что внутри</summary>" +
+      (p.items ? '<div class="items">' + p.items.map(function (it) { return '<figure><img src="../img/items/' + it[0] + '.jpg" alt="' + it[1] + '" width="600" height="600" loading="lazy">' + it[1] + "</figure>"; }).join("") + "</div>" : "") +
+      (p.list ? '<ul class="list">' + p.list.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>" : "") + "</details>" +
+      (p.tag ? '<label class="tagopt"><input type="checkbox" id="tag-on"><span>Бирка «от кого — кому» — +' + rub(TAG_PRICE) + "<small>Подпишем от руки</small></span></label>" +
+        '<div class="tagfields" id="tag-fields" hidden><input id="tag-from" placeholder="От кого" maxlength="40"><input id="tag-to" placeholder="Кому" maxlength="40"></div>' : "") +
+      '<div class="buy"><button class="add" type="button">В корзину</button>' +
+      '<div class="stepper"><button type="button" class="minus" aria-label="Меньше">−</button><output>1</output><button type="button" class="plus" aria-label="Больше">+</button></div></div></div>';
+    c.innerHTML = html; list.appendChild(c);
+
+    // листалка
+    var track = c.querySelector(".track"), dots = c.querySelectorAll(".dots span");
+    function paint() { var k = Math.round(track.scrollLeft / track.clientWidth); dots.forEach(function (d, i) { d.classList.toggle("on", i === k); }); }
+    track.addEventListener("scroll", function () { clearTimeout(track.t); track.t = setTimeout(paint, 50); }); paint();
+
+    c.querySelector(".add").onclick = function () { setQty(p.id, 1); haptic("medium"); toast("Добавлено: " + p.name); goal("choose_" + p.id); };
+    c.querySelector(".plus").onclick = function () { setQty(p.id, Math.min(10, (cart[p.id] || 0) + 1)); haptic(); };
+    c.querySelector(".minus").onclick = function () { setQty(p.id, (cart[p.id] || 0) - 1); haptic(); };
+  });
+  var tagOn = $("tag-on");
+  if (tagOn) {
+    tagOn.onchange = function () { tag.on = this.checked; $("tag-fields").hidden = !tag.on; if (tag.on) { goal("tag_on"); if (!cart.import) setQty("import", 1); } render(); };
+    $("tag-from").oninput = function () { tag.from = this.value.trim(); };
+    $("tag-to").oninput = function () { tag.to = this.value.trim(); };
+  }
+  $("bundle-btn").onclick = function () { PRODUCTS.forEach(function (p) { if (!cart[p.id]) cart[p.id] = 1; }); haptic("medium"); toast("Оба набора в корзине"); render(); };
+
+  function setQty(id, n) { if (n <= 0) delete cart[id]; else cart[id] = n; render(); }
+  function total() {
+    return PRODUCTS.reduce(function (s, p) { var q = cart[p.id] || 0; return s + q * (p.price + (p.tag && tag.on ? TAG_PRICE : 0)); }, 0);
+  }
+  function count() { return Object.keys(cart).reduce(function (s, k) { return s + cart[k]; }, 0); }
+  function message() {
+    var lines = ["Здравствуйте! Заказ из магазина в Telegram:"];
+    PRODUCTS.forEach(function (p) {
+      var q = cart[p.id]; if (!q) return;
+      var unit = p.price + (p.tag && tag.on ? TAG_PRICE : 0);
+      lines.push("• " + p.name + (p.tag && tag.on ? " с биркой" : "") + " — " + q + " шт. × " + rub(unit) + " = " + rub(q * unit));
+      if (p.tag && tag.on) lines.push("  Бирка: от кого — " + (tag.from || "…") + ", кому — " + (tag.to || "…"));
+    });
+    lines.push("Итого: " + rub(total()), "Самовывоз, оплата при получении. Когда и где можно забрать?");
+    return lines.join("\n");
+  }
+  function checkout() {
+    if (!count()) return;
+    var url = "https://t.me/" + TG_USERNAME + "?text=" + encodeURIComponent(message());
+    goal("order_tg"); goal("order_app"); haptic("heavy");
+    if (inTg) { tg.openTelegramLink(url); setTimeout(function () { try { tg.close(); } catch (e) {} }, 400); }
+    else window.open(url, "_blank");
+  }
+  function render() {
+    PRODUCTS.forEach(function (p) {
+      var c = $("p-" + p.id), q = cart[p.id] || 0;
+      c.classList.toggle("in-cart", q > 0); c.querySelector("output").textContent = q;
+    });
+    if (tagOn) tagOn.checked = tag.on;
+    var n = count(), label = n ? "Оформить · " + n + " " + plural(n, ["набор", "набора", "наборов"]) + " · " + rub(total()) : "";
+    if (inTg) {
+      var mb = tg.MainButton;
+      if (n) { mb.setParams({ text: label, color: "#ffcf4a", text_color: "#1a1206", is_visible: true }); } else mb.hide();
+    } else {
+      var b = $("cta"); b.textContent = label; b.classList.toggle("show", n > 0);
+    }
+  }
+  $("cta").onclick = checkout;
+
+  if (inTg) {
+    tg.ready(); tg.expand();
+    try { tg.setHeaderColor("#0b0a12"); tg.setBackgroundColor("#0b0a12"); } catch (e) {}
+    tg.MainButton.onClick(checkout);
+  }
+  render();
+})();
+</script>
+<!-- Yandex.Metrika counter -->
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114789849', 'ym');
+  ym(114789849, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+</body>
+</html>
