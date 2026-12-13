@@ -115,6 +115,10 @@
   var ORDER_BY = "25 декабря";
   var TAG_PRICE = 100;
   var PRODUCTS = [
+    { id: "kinder", name: "Kinder-бокс", for: "8 видов Kinder в большой новогодней коробке",
+      price: 5000, old: null, oldNote: "", badges: ["🎁 Новинка", "8 видов Kinder"], tag: false,
+      photos: ["kinder-1-oblozhka", "kinder-2-vnutri", "kinder-3-sostav"],
+      list: ["<b>Kinder Duo</b>, <b>Tris</b>, <b>Cards</b>, <b>Crispy</b>", "<b>Happy Hippo</b>, <b>Kinderini</b>, <b>Tronky</b>, <b>Crunchy Cookies</b>", "Большая красная коробка Happy New Year. В составе молоко и лесной орех"] },
     { id: "import", name: "Импортный бокс", for: "7 хитов из TikTok и от MrBeast в одной коробке",
       price: 1933, old: 2500, oldNote: "на Озоне", badges: ["🔥 Хит", "7 сладостей"], tag: true,
       photos: ["import-0-novyi-god", "import-0-sostav", "import-1-oblozhka", "import-2-sostav", "import-3-vnutri", "import-4-birka", "import-5-upakovka"],
@@ -123,11 +127,8 @@
     { id: "soviet", name: "«Вкус детства»", for: "13 видов советских конфет, 500 г, в крафт-коробке с лентой",
       price: 499, old: 699, oldNote: "", badges: ["❤️ Классика", "500 г"], tag: false,
       photos: ["parents-1-oblozhka", "parents-2-sostav", "parents-3-podarok"],
-      list: ["<b>Птичье молоко</b> — 6 шт.", "<b>Мишка косолапый</b>, <b>Белочка</b>, <b>Красный мак</b>", "Грильяж, халва, «Коровка», Бабаевские, трюфель и другие — всего 31 конфета"] },
-    { id: "kinder", name: "Kinder-бокс", for: "8 видов Kinder в большой новогодней коробке",
-      price: 5000, old: null, oldNote: "", badges: ["🎁 Новинка", "8 видов Kinder"], tag: false,
-      photos: ["kinder-1-oblozhka", "kinder-2-vnutri", "kinder-3-sostav"],
-      list: ["<b>Kinder Duo</b>, <b>Tris</b>, <b>Cards</b>, <b>Crispy</b>", "<b>Happy Hippo</b>, <b>Kinderini</b>, <b>Tronky</b>, <b>Crunchy Cookies</b>", "Большая красная коробка Happy New Year. В составе молоко и лесной орех"] }
+      list: ["<b>Птичье молоко</b> — 6 шт.", "<b>Мишка косолапый</b>, <b>Белочка</b>, <b>Красный мак</b>", "Грильяж, халва, «Коровка», Бабаевские, трюфель и другие — всего 31 конфета"] }
+
   ];
   // ▲▲▲
 
@@ -142,7 +143,8 @@
   function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 1600); }
 
   $("order-by").textContent = ORDER_BY;
-  $("bundle-sum").textContent = rub(PRODUCTS[0].price + PRODUCTS[1].price) + " за оба";
+  var BUNDLE = PRODUCTS.filter(function (p) { return p.id === "import" || p.id === "soviet"; });
+  $("bundle-sum").textContent = rub(BUNDLE[0].price + BUNDLE[1].price) + " за оба";
 
   // Карточки
   var list = $("list");
@@ -179,7 +181,7 @@
     $("tag-from").oninput = function () { tag.from = this.value.trim(); };
     $("tag-to").oninput = function () { tag.to = this.value.trim(); };
   }
-  $("bundle-btn").onclick = function () { PRODUCTS.forEach(function (p) { if (!cart[p.id]) cart[p.id] = 1; }); haptic("medium"); toast("Оба набора в корзине"); render(); };
+  $("bundle-btn").onclick = function () { BUNDLE.forEach(function (p) { if (!cart[p.id]) cart[p.id] = 1; }); haptic("medium"); toast("Оба набора в корзине"); render(); };
 
   function setQty(id, n) { if (n <= 0) delete cart[id]; else cart[id] = n; render(); }
   function total() {
