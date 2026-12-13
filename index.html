@@ -9,7 +9,7 @@
 <!-- Превью ссылки в Telegram/VK -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Кулёк — сладкие подарки на Новый год">
-<meta property="og:description" content="Импортный бокс с MrBeast, Toxic Waste и Fanta Scream — 1 933 ₽ вместо 2 500 ₽ на Озоне. Советские конфеты для родителей — 499 ₽ вместо 699 ₽. Уже упаковано, оплата при получении.">
+<meta property="og:description" content="Импортный бокс с MrBeast, Toxic Waste и Fanta Scream — 1 933 ₽ вместо 2 500 ₽ на Озоне. Kinder-бокс — 8 видов Kinder. Советские конфеты для родителей — 499 ₽ вместо 699 ₽. Уже упаковано, оплата при получении.">
 <meta property="og:image" content="https://kulek.shop/og.jpg">
 <meta property="og:url" content="https://kulek.shop/">
 <meta name="twitter:card" content="summary_large_image">
@@ -86,9 +86,13 @@
   .peek{display:flex;justify-content:center;gap:14px;margin-top:30px}
   .peek a{position:relative;width:min(40vw,230px);border-radius:20px;overflow:hidden;border:1px solid var(--line);text-decoration:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
   .peek a:first-child{transform:rotate(-4deg)}.peek a:last-child{transform:rotate(4deg)}
+  .peek a:nth-child(2):not(:last-child){transform:translateY(-10px);z-index:1}
+  .peek a:nth-child(3){margin-left:-8px}.peek a:first-child:not(:last-child){margin-right:-8px}
   .peek img{aspect-ratio:4/3;object-fit:cover;width:100%}
   .peek span{position:absolute;left:8px;bottom:8px;background:rgba(11,10,18,.8);backdrop-filter:blur(6px);border-radius:10px;padding:5px 9px;font-weight:800;font-size:13px}
   .peek b{color:var(--gold)}
+  .peek span{white-space:nowrap}.peek .pr{font-style:normal}.peek .pr::before{content:" · "}
+  @media (max-width:600px){.peek{gap:6px}.peek a{width:31vw;border-radius:14px}.peek span{font-size:11px;line-height:1.25;padding:4px 7px;left:5px;bottom:5px;border-radius:8px}.peek .pr{display:block}.peek .pr::before{content:none}}
   .tg-chan{display:inline-block;margin-top:14px;font-weight:800;font-size:14px;text-decoration:none;border:1px solid rgba(34,158,217,.5);background:rgba(34,158,217,.12);border-radius:999px;padding:8px 14px}
   .countdown{margin-top:22px;font:500 13px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.06em}
   .countdown b{color:var(--text);font-variant-numeric:tabular-nums}
@@ -297,10 +301,11 @@
   <div class="inner">
     <span class="eyebrow rv"><i></i>Новогодние подарки · без предоплаты</span>
     <h1 class="rv d1">Сладкий подарок, который <span class="g">реально ждут</span></h1>
-    <p class="lead rv d2">Готовые боксы: хиты из TikTok — молодёжи, советская классика — родителям. Уже упаковано. Листай ↓</p>
+    <p class="lead rv d2">Готовые боксы: хиты из TikTok — молодёжи, Kinder — детям и сладкоежкам, советская классика — родителям. Уже упаковано. Листай ↓</p>
     <div class="peek rv d3">
-      <a href="#import"><img src="img/hero-import.jpg" alt="Импортный бокс" width="1200" height="900"><span>Импортный · <b class="js-price-import">1 933 ₽</b></span></a>
-      <a href="#parents"><img src="img/hero-parents.jpg" alt="«Вкус детства»" width="1200" height="900"><span>Родителям · <s class="js-soviet-old" style="opacity:.6;font-weight:600">699 ₽</s> <b class="js-price-soviet">499 ₽</b></span></a>
+      <a href="#import"><img src="img/hero-import.jpg" alt="Импортный бокс" width="1200" height="900"><span>Импортный<i class="pr"><b class="js-price-import">1 933 ₽</b></i></span></a>
+      <a href="#kinder"><img src="img/hero-kinder.jpg" alt="Kinder-бокс" width="1200" height="900"><span>Kinder-бокс<i class="pr"><b class="js-price-kinder">5 000 ₽</b></i></span></a>
+      <a href="#parents"><img src="img/hero-parents.jpg" alt="«Вкус детства»" width="1200" height="900"><span>Родителям<i class="pr"><s class="js-soviet-old" style="opacity:.6;font-weight:600">699 ₽</s> <b class="js-price-soviet">499 ₽</b></i></span></a>
     </div>
     <div class="countdown rv d4">до Нового года <b id="ny-left">…</b> · заказы до <b class="order-by">25 декабря</b></div>
     <a class="tg-chan rv d5" href="https://t.me/kulek_shop" target="_blank" rel="noopener">📣 Новинки и скидки — в Telegram-канале @kulek_shop</a>
@@ -316,7 +321,9 @@
     <div class="visual rv">
       <div class="gallery" aria-label="Фото импортного бокса">
         <div class="g-track">
-          <img src="img/import-1-oblozhka.jpg" alt="Импортный бокс со снеговиком — подарок для молодёжи" width="900" height="1200">
+          <img src="img/import-0-novyi-god.jpg" alt="Импортный бокс: Fanta, Chupa Chups Stranger Things, Haribo, Nutella, Reese's, Feastables, Toxic Waste" width="900" height="1200">
+          <img src="img/import-0-sostav.jpg" alt="Состав набора: 7 сладостей по 1 штуке" width="900" height="1200" loading="lazy">
+          <img src="img/import-1-oblozhka.jpg" alt="Импортный бокс со снеговиком — подарок для молодёжи" width="900" height="1200" loading="lazy">
           <img src="img/import-2-sostav.jpg" alt="Состав: Fanta, Haribo, Chupa Chups, Reese's, Feastables, Nutella, Toxic Waste" width="900" height="1200" loading="lazy">
           <img src="img/import-3-vnutri.jpg" alt="Открытый бокс: внутри Fanta, Feastables, Nutella, Reese's" width="900" height="1200" loading="lazy">
           <img src="img/import-4-birka.jpg" alt="Коробка с биркой для подписи" width="900" height="1200" loading="lazy">
@@ -390,6 +397,44 @@
   </div>
 </section>
 
+<!-- 5. Kinder-бокс -->
+<section class="screen" id="kinder" data-sticky="kinder">
+  <div class="glow" style="background:#ff3b4f;right:-35vmax;top:-20vmax;opacity:.22"></div>
+  <div class="glow" style="background:#ffffff;left:-40vmax;bottom:-45vmax;opacity:.07"></div>
+  <div class="inner prod">
+    <div class="visual rv">
+      <div class="gallery" aria-label="Фото Kinder-бокса">
+        <div class="g-track">
+          <img src="img/kinder-1-oblozhka.jpg" alt="Красная новогодняя коробка Happy New Year" width="900" height="1200" loading="lazy">
+          <img src="img/kinder-2-vnutri.jpg" alt="Открытая коробка: внутри Kinderini, Happy Hippo, Crunchy Cookies" width="900" height="1200" loading="lazy">
+          <img src="img/kinder-3-sostav.jpg" alt="Состав: Kinder Crunchy Cookies, Tris, Duo, Cards, Tronky, Happy Hippo, Crispy, Kinderini" width="900" height="1200" loading="lazy">
+        </div>
+        <div class="swipe-hint">← листай фото →</div>
+        <button type="button" class="g-btn g-prev" aria-label="Предыдущее фото">‹</button>
+        <button type="button" class="g-btn g-next" aria-label="Следующее фото">›</button>
+        <div class="g-dots"></div>
+      </div>
+      <div class="float f1 rv d3"><small>8 видов</small>Kinder</div>
+      <div class="float f2 rv d4" style="top:80%"><small>детям и взрослым</small>Happy Hippo 🦛</div>
+      <div class="float f3 rv d5"><small>коробка</small>Happy New Year 🎄</div>
+    </div>
+    <div class="info">
+      <span class="num rv">04 · новинка</span>
+      <h2 class="rv d1">Kinder-<em>бокс</em></h2>
+      <p class="lead rv d2">Большая красная новогодняя коробка, а внутри — 8 видов Kinder. Ребёнку, девушке или всей семье к чаю.</p>
+      <div class="info tags rv d3"><span class="tag">Duo</span><span class="tag">Tris</span><span class="tag">Cards</span><span class="tag">Crispy</span><span class="tag">Happy Hippo</span><span class="tag">Kinderini</span><span class="tag">Tronky</span><span class="tag">Crunchy Cookies</span></div>
+      <div class="pricebox rv d3"><span class="price js-price-kinder">5 000 ₽</span></div>
+      <div class="note rv d3" style="margin-top:8px">8 видов Kinder · подарочная коробка</div>
+      <div class="stock js-stock" hidden></div>
+      <div class="acts rv d4">
+        <a class="btn btn-gold buy-now" data-buy="kinder" href="#order" target="_blank" rel="noopener">Хочу Kinder-бокс →</a>
+        <a class="btn btn-ghost" href="#order" data-product="kinder">Выбрать количество</a>
+      </div>
+      <p class="fine rv d5">Состав может немного отличаться в зависимости от наличия. В составе молоко и лесной орех.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 5. Вкус детства -->
 <section class="screen" id="parents" data-sticky="soviet">
   <div class="glow" style="background:#ff3b4f;left:-35vmax;top:-25vmax;opacity:.22"></div>
@@ -411,7 +456,7 @@
       <div class="float f3 rv d5"><small>13 видов</small>31 конфета</div>
     </div>
     <div class="info">
-      <span class="num rv">04 · для родителей</span>
+      <span class="num rv">05 · для родителей</span>
       <h2 class="rv d1">«Вкус <em>детства</em>»</h2>
       <p class="lead rv d2">Те самые советские конфеты, которые мама и папа помнят с детства. Крафт-коробка с лентой и открыткой, 500 г.</p>
       <div class="info tags rv d3"><span class="tag">Птичье молоко</span><span class="tag">Мишка косолапый</span><span class="tag">Белочка</span><span class="tag">Грильяж</span><span class="tag">+9 видов</span></div>
@@ -430,12 +475,15 @@
 <!-- 6. Кому дарим + оба -->
 <section class="screen" id="whom" data-sticky="both">
   <div class="inner">
-    <span class="num rv">05 · подбор</span>
+    <span class="num rv">06 · подбор</span>
     <h2 class="rv d1">Кому <em>дарим?</em></h2>
     <div class="whom">
       <button type="button" class="rv d1" data-product="import"><span class="e">🎮</span><span><b>Подростку</b><small>импортный бокс</small></span></button>
       <button type="button" class="rv d2" data-product="import"><span class="e">🎓</span><span><b>Студенту, другу</b><small>импортный бокс</small></span></button>
       <button type="button" class="rv d3" data-product="import"><span class="e">🧑‍🤝‍🧑</span><span><b>Брату, сестре</b><small>импортный бокс</small></span></button>
+      <button type="button" class="rv d1" data-product="kinder"><span class="e">🧸</span><span><b>Ребёнку</b><small>Kinder-бокс</small></span></button>
+      <button type="button" class="rv d2" data-product="kinder"><span class="e">💝</span><span><b>Девушке</b><small>Kinder-бокс</small></span></button>
+      <button type="button" class="rv d3" data-product="kinder"><span class="e">🏠</span><span><b>Всей семье</b><small>Kinder-бокс</small></span></button>
       <button type="button" class="rv d4" data-product="soviet"><span class="e">👩‍❤️‍👨</span><span><b>Маме и папе</b><small>«Вкус детства»</small></span></button>
       <button type="button" class="rv d5" data-product="soviet"><span class="e">👵</span><span><b>Бабушке, дедушке</b><small>«Вкус детства»</small></span></button>
       <button type="button" class="rv d6" data-product="soviet"><span class="e">💼</span><span><b>Коллеге, учителю</b><small>«Вкус детства»</small></span></button>
@@ -452,7 +500,7 @@
 <section class="screen tall" id="how" data-sticky="current">
   <div class="inner two">
     <div>
-      <span class="num rv">06 · успейте к празднику</span>
+      <span class="num rv">07 · успейте к празднику</span>
       <h2 class="rv d1">Партия <em>ограничена</em></h2>
       <p class="lead rv d2">Наборы собираем вручную. Закажите до <span class="order-by">25 декабря</span>, чтобы точно забрать подарок до праздника.</p>
       <div class="timer rv d3" role="timer" aria-label="До Нового года">
@@ -472,7 +520,7 @@
       <details class="rv d3"><summary>Где и когда забрать?</summary><p class="js-pickup">Самовывоз. Место и удобное время согласуем в чате сразу после заказа.</p></details>
       <details class="rv d4"><summary>Можно подписать подарок?</summary><p>К импортному боксу за 100 ₽ подпишем бирку «от кого — кому». К «Вкусу детства» идёт открытка.</p></details>
       <details class="rv d5"><summary>Несколько наборов, для класса или коллег?</summary><p>Да, укажите количество в форме или напишите в чат — обсудим.</p></details>
-      <details class="rv d6"><summary>Есть орехи?</summary><p>Да: миндаль и арахис в импортном боксе, конфеты с орехами во «Вкусе детства». Есть аллергия — напишите, подскажем.</p></details>
+      <details class="rv d6"><summary>Есть орехи?</summary><p>Да: миндаль и арахис в импортном боксе, лесной орех в Kinder, конфеты с орехами во «Вкусе детства». Есть аллергия — напишите, подскажем.</p></details>
       <details class="rv d7"><summary>Как связаться?</summary><p>Telegram, Max или <a href="tel:+79958816094" style="font-weight:800;white-space:nowrap">+7 995 881-60-94</a>.</p></details>
     </div>
   </div>
@@ -482,7 +530,7 @@
 <section class="screen tall" id="order" data-sticky="none">
   <div class="glow" style="background:#ffcf4a;right:-30vmax;top:-30vmax;opacity:.16"></div>
   <div class="inner">
-    <span class="num rv">07 · заказ</span>
+    <span class="num rv">08 · заказ</span>
     <h2 class="rv d1">Оформить <em>заказ</em></h2>
     <p class="lead rv d2">Выберите набор и количество — сообщение соберётся само, останется нажать «Отправить».</p>
     <div class="order">
@@ -490,6 +538,7 @@
         <label class="l">Какой набор?</label>
         <div class="pick">
           <label><input type="radio" name="product" value="import"> 🔥 Импортный бокс <small id="pick-import-price">1 933 ₽</small></label>
+          <label><input type="radio" name="product" value="kinder"> 🎁 Kinder-бокс <small id="pick-kinder-price">5 000 ₽</small></label>
           <label><input type="radio" name="product" value="soviet" checked> ❤️ «Вкус детства» <small id="pick-soviet-price">499 ₽</small></label>
         </div>
         <label class="tagopt" id="tag-opt" style="display:none"><input type="checkbox" class="tag-check"> <span>Бирка «от кого — кому» — +100 ₽ за набор<small>Подпишем от руки</small></span></label>
@@ -537,7 +586,7 @@
   // ▼▼▼ НАСТРОЙКИ ▼▼▼
   var TG_USERNAME = "Fedor_Zhurkin"; // ник в Telegram без @
   var MAX_URL = "https://max.ru/u/f9LHodD0cOLPLIL7gkaTP2VHgNMsy9kvUQprVbc7O1bL9GGXm7Wjkypb_TQ";
-  var PRICE = { import: 1933, soviet: 499 }; // цены, ₽
+  var PRICE = { import: 1933, soviet: 499, kinder: 5000 }; // цены, ₽
   var SOVIET_OLD = 699;    // старая цена «Вкуса детства» (зачёркнутая), ₽; null — не показывать скидку
   var OZON_PRICE = 2500;   // сколько стоит собрать импортный бокс по отдельности на Озоне, ₽
   var TAG_PRICE = 100;     // бирка «от кого — кому», ₽ за набор
@@ -547,7 +596,8 @@
   var PICKUP = "";         // где самовывоз, например «м. Площадь Ленина, по вечерам»; пусто — «согласуем в чате»
   // ▲▲▲
 
-  var NAMES = { import: "Импортный бокс", soviet: "«Вкус детства»", both: "Оба набора" };
+  var NAMES = { import: "Импортный бокс", soviet: "«Вкус детства»", kinder: "Kinder-бокс", both: "Оба набора" };
+  var BUY = { import: "импортный бокс", soviet: "«Вкус детства»", kinder: "Kinder-бокс" };
   function $(id) { return document.getElementById(id); }
   function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function rub(n) { return n.toLocaleString("ru-RU") + " ₽"; }
@@ -565,6 +615,7 @@
 
   setText(".js-price-import", rub(PRICE.import));
   setText(".js-price-soviet", rub(PRICE.soviet));
+  setText(".js-price-kinder", rub(PRICE.kinder));
   if (SOVIET_OLD) { setText(".js-soviet-old", rub(SOVIET_OLD)); setText(".js-soviet-save", rub(SOVIET_OLD - PRICE.soviet)); }
   else all(".js-soviet-old, .js-soviet-save").forEach(function (el) { (el.closest(".save") || el).hidden = true; });
   setText(".js-ozon", rub(OZON_PRICE));
@@ -582,7 +633,7 @@
   function quickMsg(kind) {
     if (kind === "both") return "Здравствуйте! Хочу оба набора: импортный бокс (" + rub(PRICE.import) + ") и «Вкус детства» (" + rub(PRICE.soviet) + "). Когда и где можно забрать?";
     var tag = kind === "import" && state.tag ? " с биркой «от кого — кому» (+" + rub(TAG_PRICE) + ")" : "";
-    return "Здравствуйте! Хочу " + (kind === "import" ? "импортный бокс за " + rub(PRICE.import) : "«Вкус детства» за " + rub(PRICE.soviet)) + tag + ". Когда и где можно забрать?";
+    return "Здравствуйте! Хочу " + BUY[kind] + " за " + rub(PRICE[kind]) + tag + ". Когда и где можно забрать?";
   }
   function refreshBuyLinks() { all(".buy-now").forEach(function (a) { a.href = tgLink(quickMsg(a.getAttribute("data-buy"))); }); }
 
@@ -590,7 +641,7 @@
   var tagChecks = all(".tag-check");
   function unit() { return PRICE[state.product] + (state.product === "import" && state.tag ? TAG_PRICE : 0); }
   function buildMessage() {
-    var name = state.product === "import" ? "импортный бокс" + (state.tag ? " с биркой «от кого — кому»" : "") : "«Вкус детства» (500 г)";
+    var name = state.product === "import" ? "импортный бокс" + (state.tag ? " с биркой «от кого — кому»" : "") : state.product === "kinder" ? "Kinder-бокс" : "«Вкус детства» (500 г)";
     var lines = ["Здравствуйте! Хочу заказать " + name + ":",
       state.qty + " " + plural(state.qty, ["набор", "набора", "наборов"]) + " × " + rub(unit()) + " = " + rub(state.qty * unit())];
     if (state.product === "import" && state.tag) lines.push("Бирка: от кого — " + ($("tag-from").value.trim() || "…") + ", кому — " + ($("tag-to").value.trim() || "…"));
@@ -611,6 +662,7 @@
     $("total").textContent = rub(state.qty * unit());
     $("pick-import-price").textContent = rub(PRICE.import) + (state.tag ? " + бирка" : "");
     $("pick-soviet-price").textContent = rub(PRICE.soviet);
+    $("pick-kinder-price").textContent = rub(PRICE.kinder);
     var isImp = state.product === "import";
     $("tag-opt").style.display = isImp ? "" : "none";
     $("tag-fields").hidden = !(isImp && state.tag);
@@ -741,7 +793,7 @@
     on(".tag-check", "change", function () { if (this.checked) goal("tag_on", true); });
     on(".g-track", "scroll", function () { goal("gallery", true); });
     if ("IntersectionObserver" in window) {
-      var map = { "import": "view_import", "parents": "view_parents", "order": "view_order" };
+      var map = { "import": "view_import", "kinder": "view_kinder", "parents": "view_parents", "order": "view_order" };
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { goal(map[e.target.id], true); io.unobserve(e.target); } });
       }, { threshold: 0.35 });
